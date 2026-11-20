@@ -65,3 +65,12 @@ C2 报告称七项信号输入均满足其 T+1 可用性检查。DMS 向订户�
 - **RQ3 · 可执行性。** 固定信号，比较实际可用时点之后的下单、成交、费用与滑点；在具备日路径的窗口报告费后 CAGR、日度 MDD、两种日度 Sharpe 和同期 QQQ。
 
 **待确认**包括其余五个证据文件的确切名称、四个完整 ID、G1–G7 逐项原文、九项哈希明细、代理序列修订与分发条件、DMS 发布时刻，以及新快照是否已在 QC 另行完成恢复。归档和审核记录补齐前，保留“历史研究已签核、迁移恢复待验”的状态。
+
+
+## 6. 2026-11-20 Source Freeze 补充记录
+
+Historical Reference Mode B v1.1.0 已按用户授权以逐字节源码形式归档于 [`strategies/catalyst300/versions/v1_1_0/`](../../strategies/catalyst300/versions/v1_1_0/)，含 13 个必需运行模块及 1 个可选测试模块、哈希清单和恢复脚本。未改动 Real ETF v1.0.0。
+
+Mia 报告云端复测 `R-MODEB-VERIFY`，完整 Backtest ID `c3f68c52d5087181323dce3a7fbcacbb`，与早前 Phase 2A-FINAL P3FRc 的已列结果一致：19 个非零差异月、260 个零差异月；月度 MAE 0.000079、RMSE 0.000502、最大绝对误差 0.006448；Mode B/OFFAL 终值 2755.5022/2741.0953、CAGR 40.59%/40.56%、月末 MDD −27.21%（2020-10）、最差滚动 12 个月 −11.89%（2018-09）。原始 QC 日志并未在本次 GitHub 导入中独立读取，数字仅为 Mia 经用户转述的报告。
+
+**冻结范围**：Source Freeze 已完成；独立空项目恢复由用户明确跳过，未执行；没有创建 Git Release Tag。完整证据和外部历史数据版本仍有待未来审计，详见 [`VERIFICATION_AS_RUN.md`](../../strategies/catalyst300/versions/v1_1_0/VERIFICATION_AS_RUN.md)。

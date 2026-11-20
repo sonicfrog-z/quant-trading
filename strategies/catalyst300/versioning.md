@@ -9,7 +9,7 @@
 | `strategies/catalyst300/versions/CATALOG.py` | Catalyst300 的单一目录索引，版本由旧到新登记。 |
 | `strategies/catalyst300/versions/v1_0_0/VERSION.py` | 2026-11-17 签核的 Real ETF 版本 manifest。 |
 | `strategies/catalyst300/versions/v1_0_0/<module>_v1_0_0.py` | 八个原模块各有字节级归档，恢复时去掉版本后缀，放回该 QC 项目根目录。八项只在既有 manifest 中列出，本包未收录源码。 |
-| `strategies/catalyst300/versions/v1_1_0/` | 之前讨论的 Phase 2A Mode B 归档候选。只有取得实存清单并通过恢复后才可登记为已冻结。 |
+| `strategies/catalyst300/versions/v1_1_0/` | Historical Reference Mode B v1.1.0 的源码冻结归档；14 个逐字节保存的 Python 模块，附 SHA-256、Manifest 和 Mia 云端复测记录。独立恢复由用户明确跳过。 |
 
 原文件校验值为本次对收到的文件字节计算，仅覆盖这两份文档。
 
@@ -33,6 +33,8 @@ v1.0.0 的八个根模块有变更时，新建版本目录，重新归档八个�
 3. 对照 R-P2A2-REG-GATE5 `ff036eadba73ef5488cf735880ccd3db`，逐项比对 manifest，包括 52 成交、零无效、41/41 一致、870 行、期末 $253,233.92、费用 $0、平台统计及 p 值。旧 v9 比较预期为 matched=15、diffs=37，自第 16 单起出现 TQQQ 替换。记录逐项结果、恢复使用的新 run ID 与首次差异。
 4. 原始签核 R-P1C-2 `b6163f0e15b97c448d45c12e46614bcd` 的截止日是 2026-08-18，期末 $253,087.66。目录将扩尾数值称作 canonical verification targets，而版本 manifest 明确区分 canonical run 与 restore gate。报告中始终写明是哪一种引用。
 
-## 后续冻结建议 · 待审核
+## Historical Reference Mode B v1.1.0 · Source Freeze（2026-11-20）
 
-Phase 2A 若仅新增隔离的历史研究模块，可按 MINOR 评估 `v1.1.0`；若实际改动影响根策略的下单、交易状态或执行，按原 MAJOR 规则重新判断。收齐真正使用的 Mode B 数据日期处理、历史重放、代理构建、验证代码及数据版本引用，逐项取摘要，执行一次从空工作副本开始的恢复。通过后再追加目录记录并考虑 Git tag。Git tag 要指向实际可恢复的提交，名称须区分 Real ETF 与历史 Mode B。此包未登记新版本。
+`v1.1.0` 只冻结历史参考 Mode B 的源码，不替代 `v1.0.0` Real ETF 交易引擎的已冻结状态。归档保存 13 个必要依赖模块及 1 个可选 parser-test 模块，源码字节与用户上传的 `project.zip` 一致；`MANIFEST.json` 与 `SHA256SUMS.txt` 是完整哈希清单。
+
+Mia 报告 `R-MODEB-VERIFY`（`c3f68c52d5087181323dce3a7fbcacbb`）与 Phase 2A-FINAL 接受记录的所有已列 identity lines 一致。该证据属于**云端同环境复测**，尚未取得 QC API 原始回测日志作独立核对。根据用户决定，本次**明确跳过独立恢复验收**；因此状态为 `SOURCE_FROZEN / MIA_AS_RUN_VERIFIED / INDEPENDENT_RESTORE_WAIVED`，不是独立可复现的正式验收结论。外部 DMS CSV、FRED 历史版本及原始 Object Store 证据未随包归档。此次不建立 Git Release Tag；今后如需执行独立恢复或批准正式 Tag，应另行记录。

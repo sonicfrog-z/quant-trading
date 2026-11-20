@@ -20,10 +20,19 @@ Bump rules:
   requires fresh sign-off and a new frozen reference.
 
 Version list (newest last):
-- v1.0.0  2026-11-17  CURRENT  Phase 1 signed off, "DMS Replicated / Real
+- v1.0.0  2026-11-17  FROZEN  Phase 1 signed off, "DMS Replicated / Real
   ETF". Byte-exact archive of main.py plus all 7 dependency modules, every
   file carrying __version__ = "1.0.0". Canonical verification targets:
   End $253,233.92 (extended data tail to 2026-08-21), 52 orders, fees $0.00,
   Sharpe 1.096, Sortino 1.329, PSR 46.727%, DD 13.600%,
   p-value 0.06547523334049876, RECON 41/41, BOUNDS rows=870.
+- v1.1.0  2026-11-20  SOURCE_FROZEN  Historical Reference Mode B.
+  Exact-source snapshot: versions/v1_1_0/, 14 Python modules (13 runtime
+  closure + history parser tests). Mia-reported as-run regression PASS:
+  R-MODEB-VERIFY c3f68c52d5087181323dce3a7fbcacbb.
+  279 months (2003-05 to 2026-07), 19 nonzero/260 zero reference diffs;
+  Mode B CAGR 40.59%, OFFAL 40.56%, monthly MaxDD -27.21%.
+  Independent clean restore explicitly waived by owner; NOT performed.
+  This is source freeze, not independently reproducible trading validation.
+  No release Git tag created. Real ETF v1.0.0 is unchanged.
 """

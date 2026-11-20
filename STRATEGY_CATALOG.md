@@ -14,7 +14,7 @@
 | Phase 1B · QQQ 对照 R-DIAG / R-BH95 | `9c47863bc539d8d8449a50d4c2f15bbc` / `e6fd0976b330d097b1f02d51b267ab06` | 100% QQQ 累计 +141.565%，95% QQQ 累计 +134.487%。用于 Phase 1B 同引擎对照。C1 |
 | v1.0.0 · R-P1C-2 | `b6163f0e15b97c448d45c12e46614bcd` | Real ETF 冻结签核，截至 2026-08-18 为 $253,087.66。V1 |
 | v1.0.0 · R-P2A2-REG-GATE5 | `ff036eadba73ef5488cf735880ccd3db` | 恢复验收，2023-03-06 至 2026-08-21，$253,233.92，52 orders，日线账本 870 行，平台 Sharpe 1.096。V1 |
-| Phase 2A-FINAL · Mode B | 历史记录仅给出前缀，见交接 | 2003-05 至 2026-07，279 个月，CAGR 40.59%，月末 MDD −27.21%；官方对齐参考 CAGR 40.56%。C2 |
+| v1.1.0 · Historical Reference Mode B SOURCE_FROZEN | `c3f68c52d5087181323dce3a7fbcacbb` (Mia R-MODEB-VERIFY) | 2003-05 至 2026-07，279 个月；Mode B CAGR 40.59%，OFFAL 40.56%，月末 MDD −27.21%；Mia 报告与 P3FRc 接受线逐项匹配。14 个源模块已归档；独立恢复明确跳过（非独立复现）。C2 + [归档](strategies/catalyst300/versions/v1_1_0/) |
 
 Phase 1 的版本与长期代理重建使用不同样本和数据。长样本没有已核对的日度 MDD 或双 Sharpe。详情见 [Catalyst300 交接](research/catalyst300/phase2a_final.md)。
 

@@ -1,0 +1,183 @@
+{
+  "strategy": "Catalyst300",
+  "artifact": "Historical Reference Mode B",
+  "version": "1.1.0",
+  "status": "SOURCE_FROZEN__MIA_AS_RUN_VERIFIED__INDEPENDENT_RESTORE_WAIVED",
+  "source": "user-supplied project.zip; exact bytes under project/ (uploaded 2026-11-20)",
+  "purpose": "Source snapshot for the historical reference (2003-05 to 2026-07). NOT an executable 2003-2026 ETF backtest.",
+  "frozen_existing_real_etf_baseline": "v1.0.0 in strategies/catalyst300/versions/v1_0_0/; do not modify",
+  "modules": [
+    {
+      "original_path": "catalyst300_history.py",
+      "archive_path": "catalyst300_history_v1_1_0.py",
+      "bytes": 15415,
+      "sha256": "3b490a89d846d7b6d07866b93f7e5a196838c9d2c9d29020f0fea97cd0f1aaca",
+      "role": "mode_b"
+    },
+    {
+      "original_path": "catalyst300_p2a2.py",
+      "archive_path": "catalyst300_p2a2_v1_1_0.py",
+      "bytes": 29608,
+      "sha256": "27c81ae614bdc86386e2a7bdbf0574937bf7d271a1fe8d0785a51e0caff35388",
+      "role": "mode_b"
+    },
+    {
+      "original_path": "catalyst300_p2a3.py",
+      "archive_path": "catalyst300_p2a3_v1_1_0.py",
+      "bytes": 6550,
+      "sha256": "75de34d8147fab13cf3ce7ba55b2e2a65d8998ad4f2ddabe662127dc455e4b04",
+      "role": "mode_b"
+    },
+    {
+      "original_path": "catalyst300_p2a3b.py",
+      "archive_path": "catalyst300_p2a3b_v1_1_0.py",
+      "bytes": 19277,
+      "sha256": "765ef0dd53c71b831acc0ce8e1a0036b1d1b8de29334bc4efe0bc79b4282cfec",
+      "role": "mode_b"
+    },
+    {
+      "original_path": "catalyst300_p2a3f.py",
+      "archive_path": "catalyst300_p2a3f_v1_1_0.py",
+      "bytes": 8597,
+      "sha256": "bc2927f81c8dfcae764ea4ad7cf6599950f2fb5e393f2e192b071f968a082cc3",
+      "role": "mode_b"
+    },
+    {
+      "original_path": "catalyst300_p2a3g.py",
+      "archive_path": "catalyst300_p2a3g_v1_1_0.py",
+      "bytes": 26395,
+      "sha256": "68d134a7278924261c7a714a02f86fac499bad44112c67d1f1cfc2dc4373b0ca",
+      "role": "mode_b"
+    },
+    {
+      "original_path": "catalyst300_official_alloc.py",
+      "archive_path": "catalyst300_official_alloc_v1_1_0.py",
+      "bytes": 8956,
+      "sha256": "3e5a3fbd12d06ad1663a081d2ecdedf80e01e0c5f6dadc514dc2af0de167a4f6",
+      "role": "mode_b"
+    },
+    {
+      "original_path": "catalyst300_core.py",
+      "archive_path": "catalyst300_core_v1_1_0.py",
+      "bytes": 10329,
+      "sha256": "f3dec66a77b819058d3241cbc85952220cd7498fbb68bb6e18f692de981a5375",
+      "role": "shared_execution_closure"
+    },
+    {
+      "original_path": "main.py",
+      "archive_path": "main_v1_1_0.py",
+      "bytes": 30278,
+      "sha256": "6041c09f8775390a217a199f817c887109e0987c131bf764b4ab090e6f635969",
+      "role": "shared_execution_closure"
+    },
+    {
+      "original_path": "catalyst300_perf.py",
+      "archive_path": "catalyst300_perf_v1_1_0.py",
+      "bytes": 7143,
+      "sha256": "cca05b2dc1194ea596b7a824c26a17a100b6712d3a2325d90fa1e256e6dbb9ae",
+      "role": "shared_execution_closure"
+    },
+    {
+      "original_path": "catalyst300_baseline.py",
+      "archive_path": "catalyst300_baseline_v1_1_0.py",
+      "bytes": 2823,
+      "sha256": "fb89f040064ae841136b47f2bf22b27ea3405d77c78a56ffb48bd0f17b7ce12a",
+      "role": "shared_execution_closure"
+    },
+    {
+      "original_path": "catalyst300_tests.py",
+      "archive_path": "catalyst300_tests_v1_1_0.py",
+      "bytes": 16137,
+      "sha256": "5daa311f0f25318ffde11d94cb44006d7dbb465d71e2fe206edba4d19dc97155",
+      "role": "shared_execution_closure"
+    },
+    {
+      "original_path": "catalyst300_recon.py",
+      "archive_path": "catalyst300_recon_v1_1_0.py",
+      "bytes": 18069,
+      "sha256": "9f06c439648b51fcf18dc66fb2954d5efcb3faf77a8ee99673f98dab8c914d3d",
+      "role": "shared_execution_closure"
+    },
+    {
+      "original_path": "catalyst300_history_tests.py",
+      "archive_path": "catalyst300_history_tests_v1_1_0.py",
+      "bytes": 10090,
+      "sha256": "354cce85a1fedb24d8b3d02be566e7b31928a89bfb6d82345c682d9b9dd6724a",
+      "role": "shared_execution_closure"
+    }
+  ],
+  "exclusions": [
+    "mia.ipynb (not required by Mode B execution)",
+    "live cloud Object Store phase2af_* evidence not present in uploaded zip",
+    "external DMS calculator CSV and historical QC/FRED dataset snapshots not present"
+  ],
+  "external_dependencies": {
+    "DMS_returns_URL": "https://dualmomentumsystems.com/dual-momentum-calculator?data=returns",
+    "QC_FRED": "T5YIE (point-in-time availability/version dependent)",
+    "QC_runtime": "LEAN/AlgorithmImports; history() and download()",
+    "observations": "Official allocation anchors and T5YIE tail encoded in source; real external DMS returns and QC/FRED history must be traced separately"
+  },
+  "acceptance_requirements": [
+    "Source freeze is authorized using byte-exact uploaded project.zip copies and the user-supplied Mia as-run verification.",
+    "Independent clean-environment restore was explicitly waived by the owner and was NOT performed; do not claim clean-room reproducibility.",
+    "Optional future audit: obtain phase2af_final_report.txt, phase2af_manifest.txt and all six phase2af_*.txt evidence with full IDs and hashes.",
+    "Optional future audit: independently restore files and run Mode B probes, then reconcile 279-month and provenance evidence.",
+    "Record external DMS CSV and QC/FRED source revision assumptions for any future reproducibility claims.",
+    "No Git release tag is created as part of this source freeze."
+  ],
+  "parameters_for_final_probe": {
+    "mode": "p2a2",
+    "p2a2_task": "p3g",
+    "p3g_task": "final",
+    "f_task": [
+      "y2022",
+      "p3fr",
+      "prov",
+      "hash"
+    ]
+  },
+  "known_backtest_ids": {
+    "R-MODEB-VERIFY": "c3f68c52d5087181323dce3a7fbcacbb",
+    "R-P2AF-HASH": "4e66808957db0af9809eda834b5ccf16",
+    "Phase_2A_FINAL_acceptance": "P3FRc named in user-supplied report; full ID and evidence objects need retrieval"
+  },
+  "notes": [
+    "Each file copied byte-for-byte from uploaded project.zip, with archive basename suffixed _v1_1_0.py",
+    "The current main.py (30278 bytes) differs from frozen Real ETF v1.0.0 main.py (30020 bytes) by P2a2Harness import and mode=p2a2 dispatch",
+    "This archive does not alter source code or overwrite GitHub/QC projects",
+    "v1.1.0 designation follows current minor-bump rule for additive historical research; must be confirmed at signoff",
+    "Approved source freeze on main; independent restore explicitly waived, not a claim of deterministic external data or independent reproduction."
+  ],
+  "latest_reported_verification": {
+    "reporter": "Mia (QuantConnect AI agent); report supplied by user 2026-11-20",
+    "run_name": "R-MODEB-VERIFY",
+    "backtest_id": "c3f68c52d5087181323dce3a7fbcacbb",
+    "compared_to": "P3FRc Phase 2A-FINAL acceptance (original raw QC report not in ZIP)",
+    "reported_result": "Matching every listed identity line; no runtime errors",
+    "replay_months": 279,
+    "replay_period": "2003-05 to 2026-07",
+    "nonzero_months": 19,
+    "zero_months": 260,
+    "monthly_mae_decimal": 7.9e-05,
+    "monthly_rmse_decimal": 0.000502,
+    "monthly_maxabs_decimal": 0.006448,
+    "terminal_nav_b": 2755.5022,
+    "terminal_nav_offal": 2741.0953,
+    "mode_b_cagr_decimal_rounded": 0.4059,
+    "offal_cagr_decimal_rounded": 0.4056,
+    "monthly_max_drawdown_magnitude_decimal": 0.2721,
+    "monthly_max_drawdown_peak_trough_label": "2020-10",
+    "limitations": "User-supplied Mia report; unaccompanied by raw QC API run output; does not constitute independent clean-environment restore"
+  },
+  "source_archive_sha256": "876fc1b740fef216aeef2cbe460b62a2ddb4d884b3a4376817e4938d97defa42",
+  "source_module_policy": "13 required runtime import-closure modules plus catalyst300_history_tests.py (optional parser-test archive), total 14",
+  "freeze_decision": {
+    "approved_by": "repository owner via ChatGPT on 2026-11-20",
+    "destination_branch": "main",
+    "source_freeze_only": true,
+    "git_tag_created": false,
+    "independent_clean_restore_performed": false,
+    "independent_restore_gate": "explicitly waived for this source freeze; may be performed as a separate future audit",
+    "scope": "archive 14 byte-exact Python source modules and metadata; do not change Real ETF v1.0.0"
+  }
+}
