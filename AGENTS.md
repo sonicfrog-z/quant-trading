@@ -1,6 +1,6 @@
 # 量化交易策略 · Codex 工作约定
 
-适用范围为本仓库。QuantConnect LEAN（Python）承载策略研究与回测，Alpaca 是拟对接的执行端。本次迁移处于文档审核阶段。用户尚未授权同步 QC、提交 GitHub、启动 Phase 2B 或发送交易指令。
+适用范围为本仓库。QuantConnect LEAN（Python）承载策略研究与回测，Alpaca 是拟对接的执行端。迁移研究文档已导入 GitHub；这不代表 Catalyst300 已有完整可恢复的源码。未经用户对具体操作的授权，不得同步 QC、启动 Phase 2B、修改正式策略或发送实盘交易指令。
 
 ## 开始一项研究
 
@@ -8,7 +8,7 @@
 2. 复现已有策略时先固定信号、可用数据、下单时间、成交模型和成本。基线与候选变体各留独立运行记录。只改变该实验要检验的因素。
 3. 按 [指标标准](standards/backtest_metrics.md) 同时报两种日度 Sharpe、日度最大回撤和同窗含息 QQQ。QC 自带统计保留原字段。数据不足时填 `NA`，写明缺少什么。
 4. 按 [验证标准](standards/validation.md) 核对实际窗口、订单、资产来源和净值。对旧结果注明来源等级。记载历史运行不等于本次重跑。
-5. 按 [版本规则](standards/versioning.md) 保存完整依赖、参数与恢复依据。现有 `versions/` 中的两份 Python 元数据属于 Catalyst300。其他策略的相同版本号不共用目录。
+5. 按各策略自己的版本规则保存完整依赖、参数与恢复依据。Catalyst300 见 [专用版本规则](strategies/catalyst300/versioning.md) 和 `strategies/catalyst300/versions/`。其他策略各自使用 `strategies/<strategy>/versions/`，版本号不跨策略共用。
 
 ## 记录与交付
 

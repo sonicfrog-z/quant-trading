@@ -18,7 +18,7 @@
 
 | 编号 | 原始记录与定位 | 可用于核实 |
 |---|---|---|
-| V1 | [versions/CATALOG.py](versions/CATALOG.py) 与 [versions/v1_0_0/VERSION.py](versions/v1_0_0/VERSION.py) | 文件核对。v1.0.0 目录设计、八项清单、原始签核与恢复验收 ID、参数及精确数值。 |
+| V1 | [Catalyst300 CATALOG.py](strategies/catalyst300/versions/CATALOG.py) 与 [Catalyst300 v1.0.0 VERSION.py](strategies/catalyst300/versions/v1_0_0/VERSION.py) | 文件核对。v1.0.0 目录设计、八项清单、原始签核与恢复验收 ID、参数及精确数值。 |
 | C1 | 项目文件 `Pasted markdown (2).md`，标题开头为 CATALYST 300 — PHASE 1 IMPLEMENTATION；`Pasted markdown(1).md` 为 PHASE 1B REPORT | 文件核对。QC 项目 ID 39591404、规则、旧 v9、修正分支、订单与指标管线。相似文件名以标题辨别。 |
 | C2 | 对话《研究Catalyst 300策略依赖》，2026-11-19 的 v1.0.0 记录及 11-20 的 Phase 2A-FINAL 签核与随后的版本讨论 | 历史报告。Mode B 逐月复现、2022 对账、来源归因、G1–G7 和拟议冻结。对象路径见交接，六份原件尚待导入。 |
 | C3 | `catalyst300_DMS_official_allocations_2003_2026.csv`、`catalyst300_DMS_official_allocations_QC_insample.csv`、`catalyst300_DMS_official_allocation_return_reconciliation_2023-03_to_2026-07.csv`、`catalyst300_DMS_official_monthly_returns_2025-11_to_2026-10.csv` | 文件核对了表头与样例。分别是长窗配置、短窗配置、配置与可取得收益对账、滚动 12 月公布收益。对账表中缺失收益留空；配置可因四舍五入合计 99.9%。 |
@@ -31,4 +31,4 @@
 
 - 本次按原字节复制 V1 的两份元数据。C1 有早期实现描述，不能作为后来冻结的八个源文件的替身。第三方配置和月收益表仅列索引。
 - Phase 2A-FINAL 的历史报告和当前可恢复快照是两个检查项。原始 Object Store 证据、明细表和源文件齐备后，才能独立复核签核。
-- 现阶段没有 Git 远端、QC 同步、账户等级、Mia REST 权限或 Alpaca 实盘状态的验证记录。文档和版本约定可以离线使用。
+- 本迁移文档已导入 GitHub 私有仓库；QC 同步、账户等级、Mia REST 权限和 Alpaca 实盘状态尚未验证。完整源码、原始证据和可复现回测仍待迁移。

@@ -1,15 +1,15 @@
 # Catalyst300 版本、冻结与恢复
 
-**已核对的原设计**来自 [CATALOG.py](../versions/CATALOG.py) 和 [v1.0.0 VERSION.py](../versions/v1_0_0/VERSION.py)。两份文件均是 Python 文档字符串。前者维护全局版本列表和升级规则，后者记录某一版的归档清单、验证 run、恢复参数及逐项验收值。
+**已核对的原设计**来自 [CATALOG.py](versions/CATALOG.py) 和 [v1.0.0 VERSION.py](versions/v1_0_0/VERSION.py)。两份文件均是 Python 文档字符串。前者维护全局版本列表和升级规则，后者记录某一版的归档清单、验证 run、恢复参数及逐项验收值。
 
 ## 目录与命名
 
 | 位置 | 用途 |
 |---|---|
-| `versions/CATALOG.py` | Catalyst300 的单一目录索引，版本由旧到新登记。 |
-| `versions/v1_0_0/VERSION.py` | 2026-11-17 签核的 Real ETF 版本 manifest。 |
-| `versions/v1_0_0/<module>_v1_0_0.py` | 八个原模块各有字节级归档，恢复时去掉版本后缀，放回该 QC 项目根目录。八项只在既有 manifest 中列出，本包未收录源码。 |
-| `versions/v1_1_0/` | 之前讨论的 Phase 2A Mode B 归档候选。只有取得实存清单并通过恢复后才可登记为已冻结。 |
+| `strategies/catalyst300/versions/CATALOG.py` | Catalyst300 的单一目录索引，版本由旧到新登记。 |
+| `strategies/catalyst300/versions/v1_0_0/VERSION.py` | 2026-11-17 签核的 Real ETF 版本 manifest。 |
+| `strategies/catalyst300/versions/v1_0_0/<module>_v1_0_0.py` | 八个原模块各有字节级归档，恢复时去掉版本后缀，放回该 QC 项目根目录。八项只在既有 manifest 中列出，本包未收录源码。 |
+| `strategies/catalyst300/versions/v1_1_0/` | 之前讨论的 Phase 2A Mode B 归档候选。只有取得实存清单并通过恢复后才可登记为已冻结。 |
 
 原文件校验值为本次对收到的文件字节计算，仅覆盖这两份文档。
 
