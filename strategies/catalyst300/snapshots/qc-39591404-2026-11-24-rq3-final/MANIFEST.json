@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "manifest_type": "incremental_source_recovery",
+  "status": "SOURCE_FROZEN / RAW_EVIDENCE_PENDING",
+  "snapshot_label": "qc-39591404-2026-11-24-rq3-final",
+  "quantconnect_project_id": "39591404",
+  "source_archive": "project(3).zip",
+  "source_archive_sha256": "a6b7fb8c02a9054781591c09dde5e4056468313110fd9e1c58eb5a4399beb2d4",
+  "source_zip_root": "project/",
+  "python_files_total": 15,
+  "new_source_files": [
+    "catalyst300_p2a2.py",
+    "catalyst300_p2a3b.py",
+    "catalyst300_p2a3g.py",
+    "catalyst300_recon.py"
+  ],
+  "source_snapshots": {
+    "baseline_full": {
+      "path": "strategies/catalyst300/snapshots/qc-39591404-2026-11-21/",
+      "commit": "fa6fde90235c57def4e08072ee43467fe5f57f8a"
+    },
+    "rq2b_increment": {
+      "path": "strategies/catalyst300/snapshots/qc-39591404-2026-11-22-rq2b-final/",
+      "commit": "228f098fa4a22a569030a7801d01a68fd3f4d8fe"
+    },
+    "rq3_current": {
+      "path": "strategies/catalyst300/snapshots/qc-39591404-2026-11-24-rq3-final/",
+      "commit": "this_commit (inspect git history after merge)"
+    }
+  },
+  "restore": "At a checked-out commit containing all three snapshots, copy each restore_from path to the root of a clean QuantConnect project using the corresponding file basename; verify SHA-256 and byte size for all 15 files. Do not copy project/versions/; frozen archives are stored separately.",
+  "evidence_status": {
+    "raw_object_store_files_in_zip": false,
+    "raw_object_store_files_in_git_snapshot": false,
+    "external_dependencies_not_included": [
+      "QuantConnect Object Store",
+      "DMS input CSVs",
+      "LEAN backtest engine environment",
+      "API credentials"
+    ]
+  },
+  "files": [
+    {
+      "file": "catalyst300_baseline.py",
+      "restore_from": "strategies/catalyst300/snapshots/qc-39591404-2026-11-21/catalyst300_baseline.py",
+      "source_snapshot": "baseline_full",
+      "size_bytes": 2823,
+      "sha256": "fb89f040064ae841136b47f2bf22b27ea3405d77c78a56ffb48bd0f17b7ce12a",
+      "git_blob_sha1": "04ae4fd1163e80d10fcea9f8c061c31e2e5ba52f"
+    },
+    {
+      "file": "catalyst300_core.py",
+      "restore_from": "strategies/catalyst300/snapshots/qc-39591404-2026-11-21/catalyst300_core.py",
+      "source_snapshot": "baseline_full",
+      "size_bytes": 10329,
+      "sha256": "f3dec66a77b819058d3241cbc85952220cd7498fbb68bb6e18f692de981a5375",
+      "git_blob_sha1": "8e9a4caa752b4e648817db0031f700a0bd674b15"
+    },
+    {
+      "file": "catalyst300_history.py",
+      "restore_from": "strategies/catalyst300/snapshots/qc-39591404-2026-11-21/catalyst300_history.py",
+      "source_snapshot": "baseline_full",
+      "size_bytes": 15415,
+      "sha256": "3b490a89d846d7b6d07866b93f7e5a196838c9d2c9d29020f0fea97cd0f1aaca",
+      "git_blob_sha1": "5c675449d04b878a86b8aee86b1513d836412d78"
+    },
+    {
+      "file": "catalyst300_official_alloc.py",
+      "restore_from": "strategies/catalyst300/snapshots/qc-39591404-2026-11-21/catalyst300_official_alloc.py",
+      "source_snapshot": "baseline_full",
+      "size_bytes": 8956,
+      "sha256": "3e5a3fbd12d06ad1663a081d2ecdedf80e01e0c5f6dadc514dc2af0de167a4f6",
+      "git_blob_sha1": "fbd8d6a3d09c3199e16326bde0c7f7126440a5f1"
+    },
+    {
+      "file": "catalyst300_p2a2.py",
+      "restore_from": "strategies/catalyst300/snapshots/qc-39591404-2026-11-24-rq3-final/catalyst300_p2a2.py",
+      "source_snapshot": "rq3_current",
+      "size_bytes": 30035,
+      "sha256": "248e3e6020c4deea5e8bf22e84d12a9eb070ed7963eca4f24cd97eb9849635fd",
+      "git_blob_sha1": "38ca5b428f34cc4ec0aa4ff7088a62b8066c3e22"
+    },
+    {
+      "file": "catalyst300_p2a3.py",
+      "restore_from": "strategies/catalyst300/snapshots/qc-39591404-2026-11-21/catalyst300_p2a3.py",
+      "source_snapshot": "baseline_full",
+      "size_bytes": 6550,
+      "sha256": "75de34d8147fab13cf3ce7ba55b2e2a65d8998ad4f2ddabe662127dc455e4b04",
+      "git_blob_sha1": "0f717567b82ba691442057913ffa82e718292b58"
+    },
+    {
+      "file": "catalyst300_p2a3b.py",
+      "restore_from": "strategies/catalyst300/snapshots/qc-39591404-2026-11-24-rq3-final/catalyst300_p2a3b.py",
+      "source_snapshot": "rq3_current",
+      "size_bytes": 29697,
+      "sha256": "6aac6bd7a144cf7e67873c685566d61a4368daf8bb8d0d85759c18c1524937fc",
+      "git_blob_sha1": "207b197a16fabc530c292ad79534a3c22652009b"
+    },
+    {
+      "file": "catalyst300_p2a3g.py",
+      "restore_from": "strategies/catalyst300/snapshots/qc-39591404-2026-11-24-rq3-final/catalyst300_p2a3g.py",
+      "source_snapshot": "rq3_current",
+      "size_bytes": 30263,
+      "sha256": "100d9886b0d43162a87288279c36d2f27efa93500423b397a05229f8704f7427",
+      "git_blob_sha1": "fd8d04c28428a727f7f77be352a07164a96dda0e"
+    },
+    {
+      "file": "catalyst300_p2b1.py",
+      "restore_from": "strategies/catalyst300/snapshots/qc-39591404-2026-11-21/catalyst300_p2b1.py",
+      "source_snapshot": "baseline_full",
+      "size_bytes": 27069,
+      "sha256": "89d2cf8cc379179f192e9c17fd8849a0601cc4d0215a2f3c1c27e6a04d2fd466",
+      "git_blob_sha1": "78a84045044dd6facb32a0f7ac6d92997fb89f32"
+    },
+    {
+      "file": "catalyst300_p2b2a.py",
+      "restore_from": "strategies/catalyst300/snapshots/qc-39591404-2026-11-21/catalyst300_p2b2a.py",
+      "source_snapshot": "baseline_full",
+      "size_bytes": 19581,
+      "sha256": "3ea5dbed50f62348fbe0d8527df345da1907a35ed63c2c41670638a1d02e5bf7",
+      "git_blob_sha1": "dc47d3f512a7e6eb820df92d3209c10024779e38"
+    },
+    {
+      "file": "catalyst300_p2b2b.py",
+      "restore_from": "strategies/catalyst300/snapshots/qc-39591404-2026-11-22-rq2b-final/catalyst300_p2b2b.py",
+      "source_snapshot": "rq2b_increment",
+      "size_bytes": 24732,
+      "sha256": "84943f5b47da871d3bba6a99b6f7b68b91e76dede644c9a8cf175d560088fef0",
+      "git_blob_sha1": "56256f3dfc704b246767e6254fcb2cc298e5d2a3"
+    },
+    {
+      "file": "catalyst300_perf.py",
+      "restore_from": "strategies/catalyst300/snapshots/qc-39591404-2026-11-21/catalyst300_perf.py",
+      "source_snapshot": "baseline_full",
+      "size_bytes": 7143,
+      "sha256": "cca05b2dc1194ea596b7a824c26a17a100b6712d3a2325d90fa1e256e6dbb9ae",
+      "git_blob_sha1": "028c9f41eee226ee62f1c6e6c9859ca18d5f4b0e"
+    },
+    {
+      "file": "catalyst300_recon.py",
+      "restore_from": "strategies/catalyst300/snapshots/qc-39591404-2026-11-24-rq3-final/catalyst300_recon.py",
+      "source_snapshot": "rq3_current",
+      "size_bytes": 20893,
+      "sha256": "d33fae30e4a606d3daf0166a23df488e72779dbfbf1ba27207242d406136e0c0",
+      "git_blob_sha1": "94fd48e92342f7fabc0c422014dbcbff284481b3"
+    },
+    {
+      "file": "catalyst300_tests.py",
+      "restore_from": "strategies/catalyst300/snapshots/qc-39591404-2026-11-21/catalyst300_tests.py",
+      "source_snapshot": "baseline_full",
+      "size_bytes": 16137,
+      "sha256": "5daa311f0f25318ffde11d94cb44006d7dbb465d71e2fe206edba4d19dc97155",
+      "git_blob_sha1": "bbba1a8d922c7e29c9fab4555855daf41dbf7ac2"
+    },
+    {
+      "file": "main.py",
+      "restore_from": "strategies/catalyst300/snapshots/qc-39591404-2026-11-21/main.py",
+      "source_snapshot": "baseline_full",
+      "size_bytes": 30278,
+      "sha256": "6041c09f8775390a217a199f817c887109e0987c131bf764b4ab090e6f635969",
+      "git_blob_sha1": "54b3153ed772eefe9cc99a476a6a5f387a864bee"
+    }
+  ]
+}
