@@ -1,0 +1,96 @@
+CATALYST 300 - RQ3 PART 2 (EXECUTABLE BACKTEST & PERFORMANCE RECONCILIATION) - EVIDENCE FILE
+Banked 2026-11-17 from run logs. Runs: GATE1 89748dbea74b79b75e6833692b9e165d (trading, PASSED+verified);
+EXEC1 8ad936af5e7b906d44e1d8be86dbcff5 (runtime error, superseded); EXEC2 26744a45c9a38e4b5720e522e859a40d
+(SIGEQ/COV/WIN/QQQ valid; shadow lines INVALID - stale-eff bug); EXEC3 f4240563ae13294fc2dfb1740d57cee2
+(runtime error KeyError 202608); EXEC4 d1f9808c40a901e01ee168105d53acc9 (OFFREAL/DM/MISS/L1-rebased valid;
+shadow/SHST invalid - stale-eff bug); EXEC5 a24b03f202711ff7f44c0f92f2e43d4b (CANONICAL p2e run - all blocks valid).
+Probe code: catalyst300_p2a3b.py 26,504 B (reporting-only edits; main.py 30,278 B frozen untouched; versions/ untouched).
+
+== P1 COVERAGE AUDIT (P2E_COV/P2E_WIN, EXEC5) ==
+11 tickers, window 2023-03-06..2026-08-24 (871 quoted sessions): IWB/QQQ/XLE/IEF/SHY first=2003-01-02 n=5948;
+TQQQ 2010-02-11 n=4158; SGOL 2009-09-09 n=4265; PDBC 2014-11-07 n=2964; DBMF 2019-05-08 n=1834;
+BIL 2007-05-30 n=4840; CAOS first=2023-03-06 EXACTLY = window start, n=871. WIN: qdays=871 have=871 missing=0
+for ALL 11. No data gap, no fabricated history; every asset real from >= window start (CAOS real from day one).
+
+== P2 SIGNAL-LEVEL EQUALITY ==
+P2E_SIGEQ n=40 maxAbsMonthlyReturnDiff=0.00002289 (Mode B replay vs official DMS table, 2023-04..2026-07).
+P2E_EFF0202 XLE:0.500;TQQQ:0.500 (Feb-2023 effective mix). P2E_EFF0303 XLE:1.000 (Mar-2023 effective mix).
+KEY: the engine's 2023-03-06 start capture (XLE:1.000) == Mode B's March-2023 mix EXACTLY -> the start-month
+warm-start is NOT an engine artifact; zero start-month divergence. Resolved by the 2023-05-01 rebalance either way.
+
+== P3 EXECUTION VALIDATION (GATE1, 52 orders) ==
+Order 1 = XLE marketOnOpen created 2023-03-06T21:31Z (2456 sh @ 38.4456) = known Phase-1 start-capture artifact.
+Orders 2-52 = marketOnClose created 09:45 ET filled 16:00 ET on month-start days. ZERO intraday stop fills
+(all SL lifecycle on month-start MOC days). Zero rejections. Fees $0.00, slippage 2bp, BP reserve 5%.
+TQQQ SL deployments bit-exact vs canonical: +3467 (2023-05-01) / -623 regime trim (2023-07-03) / -2844 (2023-08-01);
++2782 (2023-12-01) / -2782 (2024-03-01); +2402 (2025-06-02) / -2402 (2025-08-01). QQQ slices +174 (2024-06-03),
+-174 (2024-11-01), +152 (2025-11-03), -152 (2026-02-02), +150 (2026-07-01). Last order 2026-07-01.
+
+CAT300_RECON_SUMMARY months=41 match=41 lev_mismatch=0 sig_mismatch=0. GATE1 End $249,524.82 (tail 2026-08-25;
+canonical $253,087.66 ends 2026-08-18; data-tail movement disclosed, NOT an engine change).
+
+== P4 ATTRIBUTION LADDER (202303 base 1.0 -> 202607 unless noted) ==
+L0 Mode B/DMS full history (279 mo): 2755.5022 (reference; = S0).
+L1 window Mode B/DMS slice: x2.6897, CAGR 33.59%, maxDD 10.33% (pk 202604 tr 202606), worst12 +7.91%@202405.
+L1' window Official/DMS slice: x2.6897 - IDENTICAL 4dp (P2E_L1_DMS == P2E_L1_OFFICIAL).
+
+
+L2 official weights x real QC returns (P2E_SH_OFFREAL): x2.6907, CAGR 33.60%, maxDD 10.32%, worst12 +7.94%@202405.
+    DMS-vs-real contribution ~ +0.10% cumulative = ZERO (consistent with EDGE-GAPS xval).
+L2' corrected shadow Mode B effs x real (P2E_SH_REAL): x2.6907 - IDENTICAL to L2 4dp.
+L2'' SEEDED (P2E_SH_SEEDED, Mar-6 start, XLE:1.000 partial-March then corrected chain): x2.5796 (42 mo).
+    The March 6->31 XLE segment cost ~-4.1% relative (XLE fell in March 2023).
+L3 as-run LEAN: month-end NAV path (GATE1 RECON_A, $): 202303 96625 / 04 99153 / 05 104855 / 06 118418 /
+    07 128756 / 08 130554 / 09 133540 / 10 126218 / 11 124401 / 12 133034 / 202401 135355 / 02 147722 /
+    03 165224 / 04 163763 / 05 163237 / 06 164726 / 07 165071 / 08 164347 / 09 164185 / 10 164126 /
+    11 177433 / 12 161330 / 202501 164844 / 02 170806 / 03 176447 / 04 175477 / 05 175021 / 06 193239 /
+    07 201911 / 08 204461 / 09 203828 / 10 201144 / 11 201691 / 12 200773 / 202601 215781 / 02 237775 /
+    03 260825 / 04 256583 / 05 245068 / 06 233639 / 07 240874. End 249524.82 (2026-08-25 tail).
+
+L3 vs L2 (Mar-31 base 96625, through Jul-31): x2.4931 vs x2.6907 = -7.3% of terminal wealth
+    (as-run realized 92.3% of frictionless log-growth) = THE EXECUTION BUCKET. CAGR impact ~ -2.8pp/yr (33.60 -> 30.76).
+QQQ B&H (P2E_QQQ): x2.440427 to 2026-08-18 (867 td, CAGR 29.49% cal / 29.60% td); x2.402367 to 2026-08-24 tail.
+Monthly Sharpe, frictionless book (P2E_SHST n=40, 2023-04..2026-07): mu 2.629%/mo, sd 5.105%/mo,
+    sharpe0 1.784, sharpe_rf 1.519 (DGS3MO rf_m 0.00390). As-run canonical daily: sharpe_rf 1.288 / sharpe0 1.532
+    (Phase 1); LEAN-diluted 1.096 canonical / 1.07 GATE1 tail. Conventions differ (daily vs monthly); not compared head-to-head.
+
+== P5 EXECUTION-HAIRCUT WATERFALL (as-run vs official-DMS, monthly err = lean - official, pp) ==
+From RECON_A navs + RECON_RET (trailing months cross-checked): 202304 -0.16 / 05 -0.74 / 06 +0.29 / 07 -0.41 /
+08 -0.25 / 09 -0.11 / 10 +0.27 / 11 +0.21 / 12 -1.15 / 202401 +0.08 / 02 +0.17 / 03 +1.37 / 04 +0.06 / 05 +0.02 /
+06 -1.61 / 07 -0.08 / 08 +0.04 / 09 +0.10 / 10 -0.06 / 11 +0.28 / 12 +0.50 / 202501 -0.13 / 02 -0.21 / 03 -0.18 /
+04 +0.54 / 05 -0.44 / 06 -1.49 / 07 -0.06 / 08 -2.39 / 09 +0.01 / 10 +0.03 / 11 -0.25(RECON) / 12 +0.02(RECON) /
+202601 -0.37(RECON) / 02 +0.67(RECON) / 03 -0.57(RECON) / 04 -3.83(RECON) / 05 +1.21(RECON) / 06 +0.32(RECON) /
+07 +0.34(RECON).
+Concentration: deployment-month MOC fill timing dominates - worst 202604 -3.83pp (Part 1: 98.2% execution timing,
+confirmed again), 202508 -2.39, 202406 -1.61, 202506 -1.49, 202312 -1.15; largest offset 202403 +1.37.
+Residual components: 5% BP reserve cash drag (~-1.5% terminal), 2bp slippage x 52 orders (~-0.1% terminal), $0 fees.
+DM dump (EXEC5, corrected same-month eff): rsh == rB == rO to <=2bp EVERY month 2023-04..2026-07 ->
+per-asset DMS-vs-real diffs on held weights <=0.02pp; P2E_MISS=0. Signal/data layers contribute ~zero;
+ALL divergence is execution-layer.
+
+== P6 VERDICT: EXECUTION_CONDITIONAL ==
+Faithful execution: signal equality (2.3e-5), full data coverage (871/871, 0 missing), RECON 41/41, zero rejections,
+zero intramonth stops, start capture == Mode B March mix. Material but mechanistic execution haircut: -7.3% of
+terminal wealth / ~-2.8pp CAGR vs the frictionless chain, dominated by month-start MOC fill timing (buys at
+first-trading-day close vs the chain's month-end-close assumption) + 5% BP reserve; largest single month
+Apr-2026 -3.83pp. Edge over QQQ B&H as-run is thin (platform p 0.0655, x2.4952 vs x2.4024 to the Aug tail).
+CONDITIONAL on: (a) accepting MOC timing cost as structural (or switching fills to month-end close per the orders
+skill if ever live), (b) the BP reserve/slippage parameters as frozen, (c) QQQ-B&H marginality acknowledged.
+
+== PROBE-BUG POST-MORTEM (for the record) ==
+EXEC2/EXEC4 shadow chains used rows[_prev(m)]["eff"] where rows[m]["eff"] is the allocation EFFECTIVE DURING
+month m (decided at end of m-1) -> one-month-stale mix, missing the first month of every new regime
+(x1.56 vs x2.69). PROVEN by EXEC4's DM dump: divergence only at switch months with exactly the stale mix's returns
+(e.g. 202506 +0.0122 vs +0.1190 missed TQQQ's June; 202504 -0.1386 vs -0.0109). Fixed in EXEC5: same-month eff,
+shadow window ends 202607 (rows[202608] does not exist; DMS cutoff), seed uses rows[202303]["eff"].
+Lessons: (1) replay-chain semantics must be pinned from a per-month dump BEFORE trusting any chain comparison;
+(2) the earlier "_p3y22 conv r=prev_eff_x_ret" reading was a misinterpretation - prev_eff MEANS the previously
+decided (i.e. currently effective) allocation; (3) garbage L1 slices (unrebased) arithmetically PROVED the
+chain endpoints (navD[202607]=2755.5022=S0; offnav[202607]=2741.0953=FRNAV official) - accidental integrity check.
+RECON_RET "official" (recon module) vs DM rO (p2a3b) differ by up to ~14bp (e.g. 202601 7.85 vs 7.71) -
+convention difference between the two official-path implementations; immaterial, disclosed.
+
+== FILE/RUN STATE ==
+Frozen: main.py 30,278 B; versions/v1_0_0/*; GATE6 e20e9540832b499993c7d5c518a89698; canonical b6163f0e15b97c448d45c12e46614bcd.
+Probe: catalyst300_p2a3b.py 26,504 B (p2e branch only; other blocks untouched).
+All numbers above harvested from run logs (EXEC5 8 pages; GATE1 RECON 6 pages; GATE1 orders 4 pages).

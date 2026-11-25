@@ -1,0 +1,185 @@
+CATALYST 300 - RQ3 PART 1 (POINT-IN-TIME / PIT ANALYSIS) - EVIDENCE FILE
+== REBUILT 2026-11-17 - DISCLOSURE ==
+The original catalyst300/phase3pit_results.txt was silently LOST from the object store
+(sixth loss incident; "File does not exist" on every plausible path). The source run
+R-P3-PIT-2 59cfaed4eef7d8400dde22b3d86071ed (params mode=p2a2 p2a2_task=p3g p3g_task=pit;
+0 orders) was log-cap-cut mid-LAG1M, so recovery required regeneration:
+- R-P3-PIT-3  3371f49de81fc5c9082e0bcb1fab703e  exact re-run of PIT-2 params. Output
+  bit-identical to PIT-2 and cap-cut at the SAME line (deterministic cap): persisted
+  REF/PIT headers, all 10 LAG1 DV rows + SUM, all 14 LAG2 DV rows + SUM, P3P_L1M line,
+  and the first 30 LAG1M DV rows (200311..201107).
+- Reporting-only logging gate added to catalyst300_p2a3g.py (30,263 -> 30,305 B):
+  DV-row emission inside _runv is now gated by params pit_dv_from/pit_dv_to (defaults 0 /
+  999912 = behavior identical when unset). nd counting, replay, and all computations
+  untouched; with no params the code reproduces PIT-2/PIT-3 byte-identically.
+- R-P3-PIT-4A  172a464e142b46ee29e141549549e536  window 201108..201612: 9 LAG1M rows
+  (201109..201406) + P3P_SUM t=LAG1M + P3P_DONE.
+- R-P3-PIT-4B  c6dd9d0ceccad468aa7d53c1e0a16627  window 201701..: 28 LAG1M rows
+  (201803..202607) + all four P23B_ST lines.
+CENSUS PROOF: LAG1M DV rows 30 + 9 + 28 = 67 = eff_diff=67 EXACT (skip=4 separate);
+SUM and DONE lines identical across PIT-3/4A/4B; LAG1/LAG2 in-window rows identical
+across runs. The record below is COMPLETE. Prior inference that a "LAG2M" block existed
+was WRONG - the code sequence is LAG1, LAG2, LAG1M, P3P_DONE (verified in source,
+catalyst300_p2a3g.py _runv call sites).
+
+== S1. REFERENCE AND PIT RULE ==
+P3P_REF n=5089 span=2003-01-02..2026-09-30
+P3P_PIT slack_ge1d=all slack_le1d=195/279 rule=H15_415pmET
+P23B_ST t=REF months=279 total=2754.5022 cagr=0.4059 maxdd=0.2721 pk=202604 tr=202010 worst12=-0.1189@201809
+P3G_REC t=REF n=279 l1_match=279 l1_mm=0 tqqq_match=279 first_mm=0
+P3G_SEG t=REF n_off=19 n_ours=19 seg_mm=none
+Reading: the point-in-time reference replay matches the official Mode B allocation in
+ALL 279 months (l1_mm=0, TQQQ-segment match 279/279) and its chain is bit-identical to
+S0 (end 2755.5022; total 2754.5022 = nav - 1). The decision-timing rule tested (rule
+label H15_415pmET, verbatim from the run): decision inputs must be timestamped no later
+than the 4:15pm ET cutoff of the decision date, with at least one day of slack between
+the data timestamp and the decision. RESULT: slack_ge1d=all (ALL 279 decision dates
+clear the one-day-slack test); 195/279 have EXACTLY one day of slack (tight but
+compliant); zero violations. No look-ahead: CONFIRMED.
+
+== S2. VARIANT t=LAG1 (T5 observation lagged one release) ==
+P3G_REC t=LAG1 n=279 l1_match=269 l1_mm=10 tqqq_match=275 first_mm=200509
+P23B_ST t=LAG1 months=279 total=2493.1494 cagr=0.3999 maxdd=0.2721 pk=202604 tr=202010 worst12=-0.1524@201806
+P3P_SUM t=LAG1 eff_diff=10 skip=0 tqqq=73 depl=19 end=2494.1494
+P3P_DV t=LAG1 m=200509 lvl_ref=2.440 lvl_var=2.510 effR=XLE:50.0;TQQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG1 m=200701 lvl_ref=2.260 lvl_var=2.230 effR=XLE:100.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG1 m=201106 lvl_ref=2.000 lvl_var=2.030 effR=TQQQ:100.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG1 m=201107 lvl_ref=2.030 lvl_var=2.000 effR=XLE:50.0;TQQQ:50.0 effV=TQQQ:100.0
+P3P_DV t=LAG1 m=201204 lvl_ref=2.020 lvl_var=1.990 effR=XLE:100.0 effV=TQQQ:100.0
+P3P_DV t=LAG1 m=201212 lvl_ref=2.010 lvl_var=2.000 effR=XLE:100.0 effV=TQQQ:100.0
+P3P_DV t=LAG1 m=201407 lvl_ref=2.000 lvl_var=2.030 effR=QQQ:100.0 effV=XLE:100.0
+P3P_DV t=LAG1 m=201806 lvl_ref=2.030 lvl_var=2.000 effR=XLE:50.0;QQQ:50.0 effV=QQQ:100.0
+P3P_DV t=LAG1 m=201808 lvl_ref=2.000 lvl_var=2.010 effR=QQQ:100.0 effV=XLE:50.0;QQQ:50.0
+P3P_DV t=LAG1 m=202108 lvl_ref=2.560 lvl_var=2.580 effR=XLE:50.0;QQQ:50.0 effV=XLE:100.0
+
+== S3. VARIANT t=LAG2 (T5 observation lagged two releases) ==
+P3G_REC t=LAG2 n=279 l1_match=265 l1_mm=14 tqqq_match=272 first_mm=200309
+P23B_ST t=LAG2 months=279 total=1824.2731 cagr=0.3812 maxdd=0.2721 pk=202604 tr=202010 worst12=-0.1189@201809
+P3P_SUM t=LAG2 eff_diff=14 skip=0 tqqq=72 depl=21 end=1825.2731
+P3P_DV t=LAG2 m=200309 lvl_ref=1.990 lvl_var=2.010 effR=TQQQ:100.0 effV=XLE:100.0
+P3P_DV t=LAG2 m=200310 lvl_ref=1.860 lvl_var=1.910 effR=TQQQ:100.0 effV=QQQ:100.0
+P3P_DV t=LAG2 m=200312 lvl_ref=2.020 lvl_var=1.990 effR=XLE:100.0 effV=TQQQ:100.0
+P3P_DV t=LAG2 m=200701 lvl_ref=2.260 lvl_var=2.200 effR=XLE:100.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG2 m=201005 lvl_ref=2.010 lvl_var=2.000 effR=XLE:100.0 effV=TQQQ:100.0
+P3P_DV t=LAG2 m=201106 lvl_ref=2.000 lvl_var=2.060 effR=TQQQ:100.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG2 m=201107 lvl_ref=2.030 lvl_var=1.880 effR=XLE:50.0;TQQQ:50.0 effV=TQQQ:100.0
+P3P_DV t=LAG2 m=201203 lvl_ref=1.990 lvl_var=2.020 effR=TQQQ:100.0 effV=XLE:100.0
+P3P_DV t=LAG2 m=201212 lvl_ref=2.010 lvl_var=1.990 effR=XLE:100.0 effV=TQQQ:100.0
+P3P_DV t=LAG2 m=201301 lvl_ref=2.090 lvl_var=2.110 effR=XLE:50.0;QQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG2 m=201407 lvl_ref=2.000 lvl_var=2.020 effR=QQQ:100.0 effV=XLE:100.0
+P3P_DV t=LAG2 m=201806 lvl_ref=2.030 lvl_var=1.980 effR=XLE:50.0;QQQ:50.0 effV=QQQ:100.0
+P3P_DV t=LAG2 m=202108 lvl_ref=2.560 lvl_var=2.570 effR=XLE:50.0;QQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG2 m=202301 lvl_ref=2.330 lvl_var=2.330 effR=SGOL:33.3;PDBC:33.3;DBMF:33.3 effV=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7
+
+== S4. VARIANT t=LAG1M (monthly T5 series lagged one month) ==
+P3G_REC t=LAG1M n=279 l1_match=212 l1_mm=67 tqqq_match=252 first_mm=200311
+P23B_ST t=LAG1M months=279 total=950.0317 cagr=0.3431 maxdd=0.2721 pk=202607 tr=202010 worst12=-0.1906@201806
+P3P_L1M subs=4 skip=200305,200306,200307,200308
+P3P_SUM t=LAG1M eff_diff=67 skip=4 tqqq=80 depl=19 end=951.0317
+Rows 200311..201107 (30, from PIT-3/PIT-2):
+P3P_DV t=LAG1M m=200311 lvl_ref=2.060 lvl_var=1.860 effR=XLE:100.0 effV=TQQQ:100.0
+P3P_DV t=LAG1M m=200409 lvl_ref=2.270 lvl_var=2.410 effR=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7 effV=SGOL:33.3;PDBC:33.3;DBMF:33.3
+P3P_DV t=LAG1M m=200411 lvl_ref=2.490 lvl_var=2.330 effR=XLE:100.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG1M m=200506 lvl_ref=2.470 lvl_var=2.730 effR=XLE:50.0;TQQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=200508 lvl_ref=2.320 lvl_var=2.310 effR=XLE:50.0;QQQ:50.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG1M m=200510 lvl_ref=2.720 lvl_var=2.440 effR=XLE:100.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG1M m=200512 lvl_ref=2.350 lvl_var=2.640 effR=XLE:50.0;TQQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=200603 lvl_ref=2.680 lvl_var=2.580 effR=XLE:100.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG1M m=200606 lvl_ref=2.680 lvl_var=2.670 effR=XLE:50.0;QQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=200607 lvl_ref=2.630 lvl_var=2.680 effR=XLE:100.0 effV=XLE:50.0;QQQ:50.0
+P3P_DV t=LAG1M m=200608 lvl_ref=2.540 lvl_var=2.630 effR=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7 effV=SGOL:33.3;PDBC:33.3;DBMF:33.3
+P3P_DV t=LAG1M m=200701 lvl_ref=2.260 lvl_var=2.240 effR=XLE:100.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG1M m=200706 lvl_ref=2.330 lvl_var=2.450 effR=XLE:50.0;TQQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=200709 lvl_ref=1.970 lvl_var=2.170 effR=TQQQ:100.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG1M m=200710 lvl_ref=2.110 lvl_var=1.970 effR=XLE:50.0;TQQQ:50.0 effV=TQQQ:100.0
+P3P_DV t=LAG1M m=200711 lvl_ref=2.260 lvl_var=2.110 effR=XLE:100.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG1M m=200802 lvl_ref=2.150 lvl_var=2.270 effR=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7 effV=SGOL:33.3;PDBC:33.3;DBMF:33.3
+P3P_DV t=LAG1M m=200803 lvl_ref=2.300 lvl_var=2.150 effR=SGOL:33.3;PDBC:33.3;DBMF:33.3 effV=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7
+P3P_DV t=LAG1M m=200804 lvl_ref=2.190 lvl_var=2.300 effR=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7 effV=SGOL:33.3;PDBC:33.3;DBMF:33.3
+P3P_DV t=LAG1M m=200805 lvl_ref=2.260 lvl_var=2.190 effR=SGOL:33.3;PDBC:33.3;DBMF:33.3 effV=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7
+P3P_DV t=LAG1M m=200808 lvl_ref=2.160 lvl_var=2.630 effR=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7 effV=SGOL:33.3;PDBC:33.3;DBMF:33.3
+P3P_DV t=LAG1M m=200809 lvl_ref=1.890 lvl_var=2.160 effR=CAOS:100.0 effV=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7
+P3P_DV t=LAG1M m=201001 lvl_ref=2.130 lvl_var=1.750 effR=XLE:100.0 effV=TQQQ:100.0
+P3P_DV t=LAG1M m=201002 lvl_ref=1.910 lvl_var=2.130 effR=QQQ:100.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=201003 lvl_ref=1.830 lvl_var=1.910 effR=TQQQ:100.0 effV=QQQ:100.0
+P3P_DV t=LAG1M m=201005 lvl_ref=2.010 lvl_var=1.830 effR=XLE:100.0 effV=TQQQ:100.0
+P3P_DV t=LAG1M m=201006 lvl_ref=1.690 lvl_var=2.010 effR=CAOS:100.0 effV=SGOL:33.3;PDBC:33.3;DBMF:33.3
+P3P_DV t=LAG1M m=201103 lvl_ref=2.150 lvl_var=1.960 effR=XLE:100.0 effV=TQQQ:100.0
+P3P_DV t=LAG1M m=201106 lvl_ref=2.000 lvl_var=2.450 effR=TQQQ:100.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=201107 lvl_ref=2.030 lvl_var=2.000 effR=XLE:50.0;TQQQ:50.0 effV=TQQQ:100.0
+Rows 201109..201406 (9, from PIT-4A; zero diffs 201407..201612):
+P3P_DV t=LAG1M m=201109 lvl_ref=1.720 lvl_var=2.070 effR=CAOS:100.0 effV=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7
+P3P_DV t=LAG1M m=201204 lvl_ref=2.020 lvl_var=1.990 effR=XLE:100.0 effV=TQQQ:100.0
+P3P_DV t=LAG1M m=201206 lvl_ref=1.720 lvl_var=2.060 effR=CAOS:100.0 effV=SGOL:33.3;PDBC:33.3;DBMF:33.3
+P3P_DV t=LAG1M m=201210 lvl_ref=2.110 lvl_var=1.950 effR=XLE:100.0 effV=TQQQ:100.0
+P3P_DV t=LAG1M m=201301 lvl_ref=2.090 lvl_var=2.010 effR=XLE:50.0;QQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=201302 lvl_ref=2.330 lvl_var=2.090 effR=XLE:100.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG1M m=201305 lvl_ref=2.060 lvl_var=2.240 effR=XLE:50.0;TQQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=201306 lvl_ref=1.870 lvl_var=2.060 effR=TQQQ:100.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG1M m=201406 lvl_ref=1.930 lvl_var=1.960 effR=QQQ:100.0 effV=TQQQ:100.0
+Rows 201803..202607 (28, from PIT-4B; zero diffs 2014-07..2018-02 and none after 202607):
+P3P_DV t=LAG1M m=201803 lvl_ref=2.040 lvl_var=1.980 effR=XLE:100.0 effV=QQQ:100.0
+P3P_DV t=LAG1M m=201804 lvl_ref=1.920 lvl_var=2.040 effR=QQQ:100.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=201805 lvl_ref=2.100 lvl_var=1.920 effR=XLE:100.0 effV=QQQ:100.0
+P3P_DV t=LAG1M m=201806 lvl_ref=2.030 lvl_var=2.100 effR=XLE:50.0;QQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=201807 lvl_ref=2.060 lvl_var=2.030 effR=XLE:100.0 effV=XLE:50.0;QQQ:50.0
+P3P_DV t=LAG1M m=201808 lvl_ref=2.000 lvl_var=2.060 effR=QQQ:100.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=201810 lvl_ref=2.030 lvl_var=1.980 effR=XLE:50.0;QQQ:50.0 effV=QQQ:100.0
+P3P_DV t=LAG1M m=201811 lvl_ref=1.900 lvl_var=2.030 effR=CAOS:100.0 effV=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7
+P3P_DV t=LAG1M m=202102 lvl_ref=2.210 lvl_var=1.950 effR=XLE:100.0 effV=TQQQ:100.0
+P3P_DV t=LAG1M m=202107 lvl_ref=2.470 lvl_var=2.570 effR=XLE:50.0;QQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=202110 lvl_ref=2.510 lvl_var=2.480 effR=XLE:100.0 effV=XLE:50.0;QQQ:50.0
+P3P_DV t=LAG1M m=202202 lvl_ref=2.820 lvl_var=2.870 effR=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7 effV=SGOL:33.3;PDBC:33.3;DBMF:33.3
+P3P_DV t=LAG1M m=202203 lvl_ref=3.110 lvl_var=2.820 effR=SGOL:33.3;PDBC:33.3;DBMF:33.3 effV=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7
+P3P_DV t=LAG1M m=202206 lvl_ref=2.960 lvl_var=3.300 effR=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7 effV=SGOL:33.3;PDBC:33.3;DBMF:33.3
+P3P_DV t=LAG1M m=202301 lvl_ref=2.330 lvl_var=2.410 effR=SGOL:33.3;PDBC:33.3;DBMF:33.3 effV=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7
+P3P_DV t=LAG1M m=202302 lvl_ref=2.270 lvl_var=2.330 effR=XLE:50.0;TQQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=202303 lvl_ref=2.580 lvl_var=2.270 effR=XLE:100.0 effV=XLE:50.0;QQQ:50.0
+P3P_DV t=LAG1M m=202305 lvl_ref=2.200 lvl_var=2.400 effR=XLE:50.0;TQQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=202308 lvl_ref=2.270 lvl_var=2.180 effR=XLE:100.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG1M m=202312 lvl_ref=2.150 lvl_var=2.400 effR=XLE:50.0;TQQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=202403 lvl_ref=2.400 lvl_var=2.240 effR=XLE:100.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG1M m=202406 lvl_ref=2.340 lvl_var=2.430 effR=XLE:50.0;QQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=202411 lvl_ref=2.380 lvl_var=2.070 effR=XLE:100.0 effV=XLE:50.0;QQQ:50.0
+P3P_DV t=LAG1M m=202505 lvl_ref=2.290 lvl_var=2.610 effR=CAOS:50.0;SGOL:16.7;PDBC:16.7;DBMF:16.7 effV=SGOL:33.3;PDBC:33.3;DBMF:33.3
+P3P_DV t=LAG1M m=202508 lvl_ref=2.460 lvl_var=2.310 effR=XLE:100.0 effV=XLE:50.0;TQQQ:50.0
+P3P_DV t=LAG1M m=202511 lvl_ref=2.400 lvl_var=2.420 effR=XLE:50.0;QQQ:50.0 effV=XLE:100.0
+P3P_DV t=LAG1M m=202602 lvl_ref=2.530 lvl_var=2.260 effR=XLE:100.0 effV=XLE:50.0;QQQ:50.0
+P3P_DV t=LAG1M m=202607 lvl_ref=2.260 lvl_var=2.520 effR=XLE:50.0;QQQ:50.0 effV=XLE:100.0
+P3P_DONE
+
+== S5. TIMING-SENSITIVITY SUMMARY (279 months, 2003-05..2026-08) ==
+variant  mixes_changed  CAGR    terminal_end  vs_REF_end  maxDD   worst12
+REF      0/279          40.59%  2755.5022     -           27.21%  -11.89%@201809
+LAG1     10/279         39.99%  2494.1494     -9.5%       27.21%  -15.24%@201806
+LAG2     14/279         38.12%  1825.2731     -33.8%      27.21%  -11.89%@201809
+LAG1M    67/279         34.31%  951.0317      -65.5%      27.21%  -19.06%@201806
+- LAG1/LAG2 lag the T5 observation one/two RELEASES at pre-2023 decision dates;
+  LAG1M substitutes the previous month's value of the monthly series (with 4
+  unresolvable early months skipped: 200305-200308).
+- The crisis risk profile is INVARIANT: maxDD 27.21% (trough 2020-10) in every
+  variant - T5 timing risk hits RETURN, not drawdown depth.
+- Return sensitivity is material and monotone in lag: one release -0.60pp CAGR,
+  two releases -2.47pp, one month -6.28pp (40.59 -> 39.99/38.12/34.31).
+
+== S6. VERDICT (unchanged from the original Part 1 record): PIT_CONDITIONAL ==
+- All 7 decision inputs are T+1-eligible: zero violations of the H15:415pm ET rule
+  across all 279 decision dates (slack_ge1d=all; 195/279 at exactly one day).
+- Mode B uses no unavailable information at any decision date.
+- CONDITIONAL on T5 publication timing: the strategy's headline return assumes the
+  T5-based inputs are usable on the decision date per the rule. A one-release lag is
+  nearly harmless (-0.60pp CAGR) but a one-month data delay costs -6.28pp CAGR
+  (terminal wealth -65.5%). The open Part 1 item remains: independent evidence of
+  actual T5YIE publication timestamps versus the assumed release calendar.
+- Prior verdicts NOT upgraded; this file changes no verdict.
+
+== S7. RUN STATE ==
+Runs: PIT-2 59cfaed4eef7d8400dde22b3d86071ed (original, cap-cut, superseded);
+PIT-3 3371f49de81fc5c9082e0bcb1fab703e (exact re-run); PIT-4A 172a464e142b46ee29e141549549e536;
+PIT-4B c6dd9d0ceccad468aa7d53c1e0a16627. All 0 orders (signal-only probe; the
+FlatEquityCurve/no-order advisories are false positives for this probe class).
+Code: catalyst300_p2a3g.py 30,305 B (pit_dv_from/pit_dv_to gate, reporting-only);
+main.py frozen v1.0.0 30,278 B untouched; versions/ untouched.
+Lines above are verbatim run logs (timestamps stripped: all emitted at sim time
+2023-03-06 00:00:00). Blank/blank-run fidelity: sections re-flowed for readability;
+every P3P_/P3G_/P23B_ line is included exactly once.

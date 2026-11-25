@@ -1,0 +1,208 @@
+CATALYST 300 - RQ3 PART 3 FINAL REPORT: EXECUTION ROBUSTNESS & RISK-ADJUSTED VALUE
+Project 39591404. All runs 2026-11-17. main.py frozen v1.0.0 30,278 B byte-intact
+(restored + verified by R-P3P3-RESTORE after the R0 swap).
+
+RUN INVENTORY (config per run)
+- R-P3P3-DDT    2c5f1fab96b090c53cce891bc9291df9  mode=strategy p1c fee=0 slip=2
+  exports=1 diag_daily=1 p3_daily=1 recon_rows=0. Trading IDENTICAL 14th run
+  (End 249,524.82 / 52 orders / Sharpe 1.07 / p 0.06547523334049876).
+- R-P3P3-T1     397e6dbf7d9a873c4113a54edfb612b1  mode=p2a2 p2a2_task=p2e
+  (waterfall probe; 0 orders expected; FlatEquityCurve advisory = false positive).
+- R-P3P3-S0     f9bd809258d45d7909117f2e3b304b21  strategy slip=0 recon_rows=0.
+- R-P3P3-S2     af1dd6a982ccce2bd078858462b749f2  strategy slip=5 recon_rows=0.
+- R-P3P3-S3     8c28517529950a4c2cddbf466b832deb  strategy slip=10 recon_rows=0.
+- R-P3P3-OPEN   934703e45ca6b0f3c7fb434a9a98d723  strategy exec_fill=open slip=2.
+- R-P3P3-QQQBH  2acbbf94e7bf0bd43e463ffa3bfe8ad2  mode=qqq_bh exports=1 p3_daily=1.
+- R-P3P3-R0     2cc4d8af41aafb43572d47f67f72a6de  strategy reserve_pct=0 (one-line
+  main.py swap at line 147 -> param; byte-exact restore after; restore gate passed).
+- R-P3P3-RESTORE 3d6c5fb7e6fe2bcce9d29e7ce43f41f1 GATE5 param set; identity EXACT
+  (End 249,524.82 / 52 orders / Sharpe 1.07 / Sortino 1.299 / DD 13.600% /
+  PSR 44.802% / p 0.06547523334049876 / RECON 41/41). 14th identical-trading run.
+Reused without rerun: GATE1 89748dbea74b79b75e6833692b9e165d (RECON_A navs,
+2023-07-03 order audit, platform beta/corr/IR/TE), EXEC5 a24b03f202711ff7f44c0f92f2e43d4b
+(canonical p2e / L2 chains).
+
+P1 NORMALIZED WINDOW AND RECONCILIATION
+- Window: 2023-03-31 -> 2026-07-31, 40 return months, ALL chains rebased at the
+  Mar-31-2023 close = 1.0. The 2023-03-06 start-capture segment (100,000 ->
+  96,625 = -3.375%) is OUTSIDE both sides by construction (largest valid
+  identical window; Mar-6-vs-Mar-31 anchoring resolved by excluding it).
+- Chains (terminal multiple, monthly CAGR): L2/L2' official x real = 2.6907
+  (33.59%); L3 as-run = 240,874/96,625 = 2.4931 (30.65% monthly conv);
+  QQQ month-end = 1.1842 (25.69%, P3_QQQM); QQQ B&H engine (Aug-25 tail) 1.4149.
+- Daily-monthly accounting: DDT _daily rows=872 (2023-03-06..2026-08-25);
+  daily equity 2026-07-31 = 240,874 = L3 numerator exactly; start-capture
+  reconciles (100,000 x 0.96625). BOUNDS first=2023-03-06 last=2026-08-25.
+- Boundary days: weekday counts 166/181/178/173/174 (uniform); flat=2
+  (same-date replace semantics, harmless); gaps=193 = weekends+holidays only.
+- Dividends/splits: adjusted (TOTAL_RETURN) closes throughout; EDGE-GAPS audit
+  (490993574e31c03f7bc1c8ac2898f00d) found the only 4 source-convention months
+  OUTSIDE this window; QC applied Jul-2026 dividend adjustments between runs
+  (disclosed; does not affect the canonical RECON).
+- Cash: 0% interest in engine and analytic chains (consistent).
+
+P2 ATTRIBUTION WATERFALL (one-factor-at-a-time, frozen signals)
+L2 = 2.6907 (T0 official mix x real month-end returns, frictionless)
+T1 = 2.5709  timing: old mix held to first-trading-day CLOSE, then new mix
+             (analytic counterfactual of month-end-close-theoretical vs
+             first-trading-day-MOC fill; NOT a trading cost). -4.45% wealth.
+T2 = 2.4593  + 5% BP reserve as constant x0.95 invested factor. -4.35%.
+T3 = 2.4487  + 2bp slippage on |dw| turnover (both sides). -0.43%.
+L3 = 2.4931 as-run. Cumulative waterfall -8.99% vs actual gap -7.93%
+     -> residual +1.81% of terminal wealth (0.35pp CAGR).
+- Residual sources (disclosed order-dependence): T2 constant-factor approx
+  (config 0.95; measured avg_invested = 0.952; the reserve binds DYNAMICALLY
+  at order time and interacts with leveraged months); share rounding/drift;
+  T1/T2 applied additively (interactions not separable). Engine-measured
+  single-factor bounds bracket the gap: slippage exactly -0.42% (S0);
+  reserve bounded [-4.35% analytic, -7.1% dynamic incl. one rejected order].
+- Top-5 monthly timing effects (T1 analytic, bp): 202604 -391 (r0 +2.29% ->
+  r1 -1.62%, tau 1.999 full rotation); 202508 -197 (tau 1.0); 202403 +161;
+  202406 -158; 202602 +155. Matches the Part 2 RECON err ranking (202604
+  -3.83pp, 202508 -2.39, 202406 -1.61, 202506 -1.49, 202312 -1.15) with the
+  documented <=14bp RECON-vs-DM convention gap.
+- APRIL 2026 CASE STUDY (reproduced under normalized accounting): official
+  April mix (commodities DBMF/PDBC/SGOL 33/33/33, decided Mar-31) returned
+  +2.29% for the month; first-trading-day MOC entry cost -391bp within the
+  month (T1 r1 = -1.62%); as-run lean April = -1.63% (nav 256,583/260,825) ->
+  err -3.92pp vs official, vs RECON_RET -3.83pp (0.09pp = convention+slip).
+  Signal was RIGHT; execution timing consumed the month's edge. Part 1's
+  98.2%-execution-timing attribution CONFIRMED.
+- Other four case studies: same mechanism, smaller size - month-start MOC
+  entry/exit segments (202508 XLE re-entry -197bp; 202406 QQQ/XLE mix +161bp
+  offset; 202406 err -1.61pp; 202506 TQQQ deployment -149bp; 202312 trim
+  -115bp). No signal/data/weight errors in any of the five.
+
+P3 STRESS TESTS (frozen signals)
+Slippage grid (LEAN fill model, engine):
+  0bp:  End 250,567.05  Sharpe 1.077  DD 13.600%  p 0.0642
+  2bp:  End 249,524.82  Sharpe 1.070  DD 13.600%  p 0.0655  (canonical)
+  5bp:  End 247,887.28  Sharpe 1.059  DD 13.600%  p 0.0676
+  10bp: End 245,271.17  Sharpe 1.042  DD 13.600%  p 0.0710
+  ~0.21% of terminal wealth per bp; DD invariant; significance degrades but
+  stays < 0.08 at 10bp. Post-hoc overlay (labeled): T3's -0.43% step matches
+  the engine's 2bp effect (-0.42% measured) within 0.015pp.
+Reserve diagnostic (0%, R0): End 267,238.03 (+7.1% vs baseline), Sharpe 1.151,
+  DD 14.200%, p 0.0545. ONE order REJECTED - reported, not forced:
+  id 50 XLE marketOnClose 4,564sh 2026-05-01, insufficient buying power
+  ($268,695.63 required vs $128,958.27 free margin). Consequence: the May-2026
+  XLE deployment was skipped; the book stayed in the April defensive mix
+  through May and re-entered XLE 2026-06-01 (order-dependent; disclosed).
+  The 5% reserve IS the operational buffer that produces zero historical
+  rejections at the production config.
+Intra-day timing (exec_fill=open): End 248,870.70 (-0.26% vs MOC), DD 13.80%,
+  Sharpe 1.071, p 0.0695. Both variants fill on the first trading day; the
+  -4.45% DAY-granularity timing effect is testable only analytically (T1) -
+  a next-eligible-session (+1 day) delay is NOT supported by frozen code and
+  is disclosed as such (no future prices used anywhere).
+Order-timing/calendar audit: all 52 orders are month-first-trading-day MOC,
+  submitted 09:45 ET (created 13:45Z), well before MOC deadlines. Early close
+  verified: 2023-07-03 (13:00 ET close) trim orders id 4/5 (TQQQ -623,
+  XLE +298) filled at lastFillTime 17:00Z = 13:00 ET - LEAN's MOC honored the
+  shortened session (not 20:00Z). No weekend/holiday placements (gaps=193
+  explained entirely by non-trading days).
+Operational limitations (live-risk, not backtest artifacts): live MOC orders
+  can be cancelled/rejected on volatile sessions; uniform 2bp slippage is
+  optimistic (real slippage concentrates on volatile days; the 10bp stress
+  bounds it at -2.11% wealth); partial fills and halts not modeled (monthly
+  MOC orders in highly liquid ETFs - low but nonzero risk); zero historical
+  rejections at 5% reserve does not guarantee live broker acceptance.
+  Alpaca/brokerage recommendations kept separate per directive.
+
+P4 RISK-ADJUSTED COMPARISON vs QQQ B&H (identical dates: both series 872 daily
+rows 2023-03-06..2026-08-25; engine runs DDT vs QQQBH, same conventions)
+  statistic                  Catalyst 300        QQQ B&H
+  End NAV (Aug-25 tail)      $249,524.82         $241,494.12
+  Total return               149.52%             141.49%
+  CAGR (LEAN)                30.093%             28.875%
+  Max DD daily               13.60% (peak 2024-11-22, tr 2024-12-19,
+                             rec 2025-06-09, pk2rec 199d)   22.76% (peak
+                             2025-02-19, tr 2025-04-08, rec 2025-06-24, 125d)
+  Max DD month-end           10.42%              10.08%
+  Worst rolling 12m          daily -2.16% / month-end +6.79% (2024-03->2025-03)
+                             daily -4.96% / month-end +6.25%
+  Ann daily vol              18.73%              20.05%
+  Sharpe(rf=0) daily         1.507 (grid s252_s 1.5067)      1.373
+  Sharpe(DGS3MO rf) daily    1.262 (grid e252_s 1.2624)      nan (rf series not
+                             populated in qqq_bh mode - disclosed; QQQ sharpe
+                             with rf would be ~1.15-1.2 at rf_ann 4.58%)
+  Sortino (daily)            2.204               1.942
+  Calmar                     2.227               1.277
+  Beta vs QQQ                0.319               0.999
+  Correlation vs QQQ         ~0.34 (derived: beta x sigmaQ/sigmaS)
+  IR / TE vs QQQ             0.03 / 0.185        -1.284 / 0
+  Ann excess (IR x TE)       ~+0.56%/yr          n/a
+  Calendar years (engine)    2023 +33.03% (from Mar-6, incl. start capture)
+                             2024 +21.27%  2025 +24.45%  2026 +24.28%
+                             QQQ: 2023 +37.35% 2024 +25.56% 2025 +20.76%
+                             2026 +15.96% (2023 CY conventions differ: partial
+                             year from different start bases)
+  Orders / turnover          52 / 1.76% per day  1 / 0.08%
+  Avg cash exposure          4.8% (avg_invested 0.952)       0.2%
+  Leveraged-ETF exposure     3 TQQQ deployments (2023-05, 2023-12, 2025-06)
+  Largest DD episode         13.60% / 199d rec   22.76% / 125d rec
+- Cross-basis caution honored: month-end DDs (10.42 vs 10.08) and daily DDs
+  (13.60 vs 22.76) are BOTH recomputed for BOTH strategies above; L2's 10.33%
+  monthly DD is NOT compared against L3's 13.60% daily DD.
+- Significance RE-VERIFIED (not reused): platform one-sided paired daily test,
+  H0: mean(strategy - QQQ daily excess) <= 0, p = 0.06547523334049876
+  (baseline); grid 0.0642-0.0710; R0 0.0545. Fail to reject at 5% on ALL
+  variants. Serial dependence: ~monthly holding -> consecutive daily excess
+  returns share positions -> effective n << 871 -> the daily p-value is
+  OPTIMISTIC. Conservative monthly-basis bound (n=40 paired months, strategy
+  mu 2.429%/mo sd 5.016%; QQQ mu 2.092%/mo sd 5.024%): diff 0.337%/mo; with
+  corr in [0, 0.5] (daily estimate 0.34): sd_d in [7.10, 5.76]%/mo, t in
+  [0.30, 0.37], one-sided p ~0.35-0.38. NOT significant on any basis.
+  Uncertainty: 40 months / 3.4y of real-CAOS history; point estimates carry
+  wide confidence bands (e.g. monthly-mu CI +/- ~1.6%/mo); short-window
+  statistical uncertainty is distinct from the (favorable) point estimates.
+
+P5 INVESTMENT VALUE ASSESSMENT
+- Return advantage: +3.33% of terminal wealth over QQQ B&H on identical dates
+  (ratio 1.0333). THIN. Survives slippage stress to 10bp (edge +1.57% at 10bp);
+  breakeven slippage ~18bp/side. Does NOT survive as a statistically
+  established edge (p > 0.05 on all bases).
+- Risk reduction: LARGE and unambiguous - max daily DD -40% relative (13.60 vs
+  22.76), beta 0.32, corr 0.34, worst day -5.05 vs -6.21, worst 12m daily
+  -2.16 vs -4.96, 39 vs 45 DD episodes, DD duration 199d vs 125d recovery.
+- Risk-adjusted performance: Sharpe +0.13, Sortino +0.26, Calmar +75% - the
+  driver is RISK REDUCTION, not excess return (+1.2pp CAGR).
+- Robustness/generalizability: real-CAOS history begins 2023-03 (41 months, no
+  2008-style bear in sample); RQ2B verdict FRAGILE (defensive-slot CAGR leans
+  on the unverified DMS CAOS predecessor-fund series pre-2023-09; SCEN2 showed
+  ~2.6pp/yr CAGR sensitivity to that series while risk metrics were invariant);
+  PIT_CONDITIONAL; AVOLX SEC validation PARTIALLY_VERIFIED (FY-level 10/10,
+  2022 monthly path flagged); future CAOS crisis behavior UNVERIFIED. The
+  2003-2026 theoretical Mode B CAGR is NOT evidence (unexecutable pre-2023
+  columns) and is not cited.
+- Execution: faithful everywhere (signal/weights ~zero divergence, 871/871
+  coverage, 41/41 RECON, zero rejections at production config); the -7.93%
+  execution haircut is mechanistic (timing + reserve + slippage), bounded by
+  engine-measured single-factor experiments.
+
+P6 VERDICT: CONDITIONAL_PAPER_CANDIDATE
+(exactly one of PAPER_CANDIDATE | CONDITIONAL_PAPER_CANDIDATE | RESEARCH_ONLY |
+INCONCLUSIVE). Prior verdicts (RQ1 INCONCLUSIVE+2020 FAIL, RQ2B FRAGILE,
+PIT_CONDITIONAL, EXECUTION_CONDITIONAL) are NOT upgraded.
+Conditions: (C1) return edge over QQQ B&H is thin and statistically
+unproven (p 0.065 one-sided daily / ~0.35 monthly) - paper trading must treat
+QQQ B&H as the live benchmark and the edge as provisional; (C2) CAOS crisis
+behavior unverified - no 2008-style bear in the executable sample; (C3)
+execution haircut accepted as mechanistic (no fix attempted; a next-session
+delay scenario is unsupported by frozen code); (C4) 5% reserve is load-bearing
+operationally (R0 shows 0% reserve produces a real rejection).
+Supporting case: large, unambiguous risk reduction at equal-or-better return;
+faithful execution; stress-robust to 10bp slippage; 14 identical-trading runs
+proving engine integrity.
+
+DELIVERABLE MAP: P1/P2/P3/P4/P5/P6 above; run IDs/configs section 0; evidence
+files: catalyst300/phase3p3_results.txt (this file), prior banked
+catalyst300/phase3p2_results.txt (L1/L2 chains, RECON navs, Part 2 verdicts),
+catalyst300/phase3pit_results.txt (Part 1), phase2af_final_report.txt (DMS
+provenance), avolx_dms_compare.txt (SEC validation). Probe state:
+catalyst300_p2a3b.py 29,697 B (waterfall block; P2E lines unchanged in
+behavior), catalyst300_recon.py 20,893 B (p3_daily hook, param-gated,
+inert in all 14 identity runs), main.py 30,278 B byte-exact restored +
+verified. versions/ untouched.
+STOP: final report delivered; awaiting user direction.
+
