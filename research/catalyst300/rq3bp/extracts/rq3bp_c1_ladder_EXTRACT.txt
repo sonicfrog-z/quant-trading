@@ -1,0 +1,10 @@
+RQ3-BP PART C1 NO-BORROW RESERVE LADDER (2026-11-17)
+All runs: mode=strategy variant=p1c fee_bps=0 slippage_bps=2 xle_probe=1, one-shot reserve event @2023-03-07 09:31 (old-grid compatible), new rq instrumentation incl _rq_pf shrf fwd-fill fix + beta qprev day-shift fix (verified C1-250/C1-300/C1-500).
+RUNS / IDS:
+C1-500 2bb72cf1302b11648a09e62e050ad614 reserve 5.0%
+C1-450 9d9a842851451dadf789ca49676c1d17 reserve 4.5%
+C1-400 99cca40b3fbb1e1bdb82ba7c7c35918c reserve 4.0%
+C1-350 0b49c12668a1ddf806d14dc5266e98db reserve 3.5%
+C1-300 e8ecaeea83043d45d89c62dd10a5c5e2 reserve 3.0%
+C1-250 83b42d46ff6f500410a3ba8455118721 reserve 2.5%
+

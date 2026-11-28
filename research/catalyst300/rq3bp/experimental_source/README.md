@@ -1,0 +1,7 @@
+# Captured experimental diagnostics — NOT a frozen release
+
+[BP_500_S50_cash_diagnostics_CAPTURED.py](BP_500_S50_cash_diagnostics_CAPTURED.py) is the verbatim fenced block from the user-supplied Mia evidence export, captured by Mia from exact-match reversion of the temporary appended block. Local AST syntax check passed. It is not an independently verified complete historical source or runnable standalone algorithm.
+
+Reported BP_500_S50: `1b4e4b6788a497a1853778259554193e`. Temporary main.py wiring: import cash_diag_setup/cash_diag_end from catalyst300_p2a3; replace strategy reserve literal with cash_diag_setup(self); invoke cash_diag_end(self) after self._recon.report(self). Full runtime source not independently archived. BP_400_S50 r2 `38fdbf1da3a9b1af6aa702570ad8f3bc` has a reported one-line date-label difference (algo.time.date instead of algo.time.date()); no original preserved copy. First failed attempt `225ad8335a42d1f3d488e014ee4b0105` had a holdings-property error and its exact source is unavailable. No reconstructed code is included. The backup record describes edits but contains no actual diagnostics source, despite the original closeout's claim.
+
+Cash and gross are sampled once a trading day, not continuously; long-only gross calculation assumes no short positions. Not authorized for live or paper trading. Do not import into frozen strategy or treat as production order manager.

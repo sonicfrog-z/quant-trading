@@ -1,0 +1,23 @@
+CATALYST300 RQ3-BP FINAL CLOSEOUT (2026-11-17, directive section 8)
+== 1. DECISION ==
+DECISION ENUM: FIXED_5PCT_RETAINED (issued exactly once, in rq3bp_final_stress.txt section 6). Basis: only 5.0% reserve demonstrated no-borrow at BOTH friction levels (+3,166.41 @2bps; +757.59 @50bps); 4.0% borrows under 50bps stress (-1,811.20, 21 days); 4.5% unproven at 50bps (directive capped stress at exactly two runs), thin 2bps cushion (+0.726%); utilization cost of 5% ~0.17pp CAGR per 50bps of reserve; measured rejection threshold 1.5-2.0% reserve. Consistent with prior closeout enum.
+== 2. EVIDENCE INVENTORY (this final-stress phase) ==
+A. GATE7 acceptance (restored source): bc7f3067595b840d9b7585d9107d785e PASS - 52/52 filled invalid=0, NP $144,148.48 EXACT, Volume $3,905,772.85 EXACT, RECON 41/41, dd 13.600%, pval 0.06547523334049876 EXACT, COMPARE 15/37 (first diff order#16 TQQQ 20231201 = known stale-baseline artifact), End $251,675.96 (OOS tail mark 2026-08-29).
+B. BP_400_S50 r2: 38fdbf1da3a9b1af6aa702570ad8f3bc - End 228,736.13, 52 orders filled, 0 rejections, min_cash -1,811.20 (-0.7810% @2026-04-02), neg 21d/1ep, max_gross 1.0078, Sharpe 0.916, dd 15.3%. BORROWS.
+C. BP_500_S50: 1b4e4b6788a497a1853778259554193e - End 226,941.88, 52 orders filled, 0 rejections, min_cash +757.59 (+0.3293% @2026-04-02), neg 0/0, max_gross 0.9968, Sharpe 0.912, dd 15.1%. CLEAN.
+D. Discarded: 225ad8335a42d1f3d488e014ee4b0105 (diagnostics-only runtime error before first order; no evidence impact).
+E. Reused (no rerun, directive section 4): C1 ladder rq3bp_c1_ladder.txt (3.5/4.0/4.5/5.0% @2bps) with comparability caveat (xle_probe=1 one-shot event + rq instrumentation vs initialize-time reserve; tail-mark window identical, C1-500 End == GATE7 End byte-equal).
+F. Banked (readback-verified unless noted): catalyst300/rq3bp_final_pre_stress_backup.txt (temporary-edit backup + revert check), catalyst300/rq3bp_final_stress.txt (full method/runs/table/decision; diagnostics source quoted in backup file).
+== 3. TEMPORARY EDITS REVERTED (second restoration, section 8b) ==
+main.py 3 edits reverted: import line removed; reserve line restored to self.settings.free_portfolio_value_percentage = 0.05; cash_diag_end call removed after self._recon.report(self). catalyst300_p2a3.py appended RQ3BP-FINAL diagnostics block deleted (revert anchor P2A3_P0_DONE line restored).
+POST-REVERT VERIFICATION: all 15 root modules byte-exact vs MANIFEST sizes - main 30278 / recon 20893 / p2a2 30035 / p2a3 6550 / p2a3b 29697 / p2a3g 30263 / p2b1 27069 / p2b2a 19581 / p2b2b 24732 / baseline 2823 / core 10329 / history 15415 / official_alloc 8956 / perf 7143 / tests 16137. Compile CLEAN post-revert (warnings only = pre-existing standing mirrors). versions/ untouched. GATE7 stands as the acceptance run of the restored state; no further backtest after revert (trading logic untouched by revert - byte-exact restore verified by size, and GATE7 previously passed on the identical restored bytes).
+== 4. SHA-256 LIMITATION DISCLOSURE ==
+Independent local SHA-256 computation is not available via MCP tooling. Mitigation: SHA256SUMS.txt in the rq3-final snapshot covers the 4 rq3_current files (p2a2 248e3e60, p2a3b 6aac6bd7, p2a3g 100d9886, recon d33fae30) and MANIFEST.json carries sha256 for all 15 files. Verification method here = exact byte-size match per file (root-cause: sizes detect any 1-char delta with overwhelming probability but are not cryptographic proof). User can verify cryptographically via project export or GitHub snapshot compare.
+== 5. LIMITATIONS / NOTES ==
+- Margin interest not modeled by LEAN: the 4%@50bps borrowing episode (-$1,811 max, 21 days, Apr-2026) would incur small borrowing cost in production.
+- 50bps column models slippage only (fee_bps=0 per directive); combined-fee configs untested in this phase.
+- 4.5%@50bps extrapolation (~-400 min cash) is inference, not evidence - flagged as such.
+- QQQ B&H benchmark rows marked through different tail dates; directional comparison only.
+== 6. STOP STATEMENT ==
+Per directive: STOPPED. No lower-reserve adoption, no frozen-version changes, no GitHub changes, no further research, no paper/live trading without explicit approval. Frozen canonical remains: p1c engine, canonical GATE6 b6163f0e15b97c448d45c12e46614bcd family; frozen source = restored 15-module manifest (this project state).
+

@@ -1,0 +1,10 @@
+CATALYST300 RQ3-BP FINAL STRESS - PRE-MODIFICATION BACKUP (banked 2026-11-17 before BP_400_S50/BP_500_S50)
+Authoritative baseline: GitHub snapshot qc-39591404-2026-11-24-rq3-final (manifest 15 files, sha256 in MANIFEST.json + SHA256SUMS.txt) + qc-39591404-2026-11-21 baseline_full (main.py 30,278 sha256 6041c09f..., p2a3 6,550 sha256 75de34d8...).
+Project files verified byte-exact vs manifest BEFORE any stress edits (all 15 root modules).
+Temporary edits for the stress runs (to be reverted by the second restoration, directive section 8):
+1. main.py: line 147 literal replaced - original line: "        self.settings.free_portfolio_value_percentage = 0.05" (strategy|base branch only; bh95 branch untouched)
+2. main.py: one line inserted after line 514 "        self._recon.report(self)" -> "        cash_diag_end(self)  # RQ3BP-FINAL"
+3. main.py: import line added after "from catalyst300_recon import Recon" -> "from catalyst300_p2a3 import cash_diag_setup, cash_diag_end"
+4. catalyst300_p2a3.py: appended RQ3BP-FINAL block (cash_diag_setup + cash_diag_end + helpers) at end of file; no existing bytes modified; revert = delete appended block.
+Revert check: main.py back to 30,278; catalyst300_p2a3.py back to 6,550; all 15 modules vs manifest.
+
