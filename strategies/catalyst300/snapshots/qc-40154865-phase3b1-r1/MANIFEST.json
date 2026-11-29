@@ -1,0 +1,172 @@
+{
+  "schema_version": "1.0",
+  "manifest_type": "full_quantconnect_project_source_export",
+  "status": "SOURCE_SNAPSHOT_VERIFIED / HISTORICAL_RUN_PROVENANCE_PENDING",
+  "snapshot_label": "qc-40154865-phase3b1-r1",
+  "quantconnect_project_name": "Catalyst 300 - DEV",
+  "quantconnect_project_id": "40154865",
+  "project_identity_source": "Mia R1 report and user-provided export attribution",
+  "source_archive": "project(6).zip",
+  "source_archive_sha256": "8e0abe5856a19f13085f080156f730cb3d6f451b76a009dc582aca984b34fa72",
+  "source_zip_root": "project/",
+  "source_file_count": 17,
+  "source_size_bytes": 85263,
+  "python_file_count": 16,
+  "python_size_bytes": 84234,
+  "scope": "Bytes from the user-provided export. Historical run source identity requires separate artifacts.",
+  "files": [
+    {
+      "file": "main.py",
+      "zip_path": "project/main.py",
+      "size_bytes": 2893,
+      "sha256": "85a3a701b8cd40492950cae5929a6c0bac7f85a5d9a82086e56b36bdeda08827",
+      "role": "Dispatcher and hook registration",
+      "probe": null,
+      "kind": "dispatcher"
+    },
+    {
+      "file": "probe_common.py",
+      "zip_path": "project/probe_common.py",
+      "size_bytes": 2317,
+      "sha256": "8858e85b35603055797e27a36d01e0220de4608599180d6600e6d7755941633a",
+      "role": "Shared logging, account snapshots and session helpers",
+      "probe": null,
+      "kind": "shared"
+    },
+    {
+      "file": "probe_p1.py",
+      "zip_path": "project/probe_p1.py",
+      "size_bytes": 4185,
+      "sha256": "c0d57d23b96b1f1c3e2da492796c25036e66fec71f7f633a6e00a68b1d6a3bf5",
+      "role": "Session scheduling and price freshness",
+      "probe": "P1",
+      "kind": "initial_probe"
+    },
+    {
+      "file": "probe_p2.py",
+      "zip_path": "project/probe_p2.py",
+      "size_bytes": 4380,
+      "sha256": "ba7746c6806b8d46a9016468d5a31568c521d07b34b5bc0f0b6d207404bc213e",
+      "role": "Completed daily bars and signal timing",
+      "probe": "P2",
+      "kind": "initial_probe"
+    },
+    {
+      "file": "probe_p3.py",
+      "zip_path": "project/probe_p3.py",
+      "size_bytes": 3064,
+      "sha256": "e543962c8b717923dde03f78c945f7b0381d0eb108e34881fb66ede58f76714d",
+      "role": "Market fill pricing and timing",
+      "probe": "P3",
+      "kind": "initial_probe"
+    },
+    {
+      "file": "probe_p3r1.py",
+      "zip_path": "project/probe_p3r1.py",
+      "size_bytes": 7254,
+      "sha256": "7579a160a58f04a5e181b06c168e807cecc695477536445bc413c8e61f8fa710",
+      "role": "Near-close fill pricing, event ordering and model diagnostics",
+      "probe": "P3R1",
+      "kind": "r1_probe"
+    },
+    {
+      "file": "probe_p4.py",
+      "zip_path": "project/probe_p4.py",
+      "size_bytes": 5842,
+      "sha256": "a91a782fed87b1d90021ff8ddf5c9b2b73cabad9e35a907e188afe54f8805912",
+      "role": "Sequential rotation and fill-dependent sizing",
+      "probe": "P4",
+      "kind": "initial_probe"
+    },
+    {
+      "file": "probe_p4r1.py",
+      "zip_path": "project/probe_p4r1.py",
+      "size_bytes": 9849,
+      "sha256": "1bc7ab2e3ae124b011a5b42f97f10c98beba07471e279225063fee64aca899f2",
+      "role": "Order-intent correlation, event queue and drain",
+      "probe": "P4R1",
+      "kind": "r1_probe"
+    },
+    {
+      "file": "probe_p5.py",
+      "zip_path": "project/probe_p5.py",
+      "size_bytes": 3881,
+      "sha256": "59a5a3a9bb90ef6d10efb07da48732e37667f3aa806137e1f09c74273c784f39",
+      "role": "Brokerage, account and buying-power reconnaissance",
+      "probe": "P5",
+      "kind": "initial_probe"
+    },
+    {
+      "file": "probe_p5r1.py",
+      "zip_path": "project/probe_p5r1.py",
+      "size_bytes": 6736,
+      "sha256": "0450240ff99ff0353ff35e4cb57ca290916c603c9a559e88de1c12f281ee30c3",
+      "role": "Four-configuration model, settlement and buying-power diagnostics",
+      "probe": "P5R1",
+      "kind": "r1_probe"
+    },
+    {
+      "file": "probe_p6.py",
+      "zip_path": "project/probe_p6.py",
+      "size_bytes": 3690,
+      "sha256": "d49af29712783785cc16c56f149e26aac71b6ab19da5ca6ea472b5f55fc8ee64",
+      "role": "Dual subscriptions and dividend events",
+      "probe": "P6",
+      "kind": "initial_probe"
+    },
+    {
+      "file": "probe_p6r1.py",
+      "zip_path": "project/probe_p6r1.py",
+      "size_bytes": 10417,
+      "sha256": "8e81f306b5cab22de9cd78f379672219847ae2138ef18bdb4ddd513a6685975e",
+      "role": "Raw minute execution and daily history",
+      "probe": "P6R1",
+      "kind": "r1_probe"
+    },
+    {
+      "file": "probe_p7.py",
+      "zip_path": "project/probe_p7.py",
+      "size_bytes": 2482,
+      "sha256": "bb9baf851d4e281862d8da05deb3f91e7d60fdb866d3b8be7603fb9cf8f5d95e",
+      "role": "Synchronous versus asynchronous market orders",
+      "probe": "P7",
+      "kind": "initial_probe"
+    },
+    {
+      "file": "probe_p8.py",
+      "zip_path": "project/probe_p8.py",
+      "size_bytes": 3934,
+      "sha256": "ce68f8456cb75a37762c85bce84f34050918277807640894d8bdd8d31db99e5d",
+      "role": "MOC cutoffs, scheduling and spillover",
+      "probe": "P8",
+      "kind": "initial_probe"
+    },
+    {
+      "file": "probe_p8r1.py",
+      "zip_path": "project/probe_p8r1.py",
+      "size_bytes": 10001,
+      "sha256": "c4d612640023ccc03a2ccb7fd96d1c1c88b9238d3bbbc7b35be52f64253a9336",
+      "role": "Order submission and reconciliation guards",
+      "probe": "P8R1",
+      "kind": "r1_probe"
+    },
+    {
+      "file": "probe_p9.py",
+      "zip_path": "project/probe_p9.py",
+      "size_bytes": 3309,
+      "sha256": "430e840f0923242eb490a968ec802cc7d586cf606791545b7ceaccd5e7b4115f",
+      "role": "Cancellation and end-of-run order behavior",
+      "probe": "P9",
+      "kind": "initial_probe"
+    },
+    {
+      "file": "research.ipynb",
+      "zip_path": "project/research.ipynb",
+      "size_bytes": 1029,
+      "sha256": "af27200522531d426185f4daa25d23610c164134e3ab7fdf38919616d0d5b344",
+      "role": "Exported QuantConnect sample QuantBook notebook",
+      "probe": null,
+      "kind": "notebook"
+    }
+  ]
+}
