@@ -1,0 +1,42 @@
+cycle,probe,run_label,backtest_id_or_prefix,id_status,reported_parameters,reported_requested_start,reported_requested_end,reported_actual_start,reported_actual_end,current_source_default_start,current_source_default_end,reported_source_version,historical_source_identity,engine_version,reported_disposition,report_note,evidence_location,evidence_status
+initial,P1,first attempt,7bbb901f,prefix,unknown,,,,,2026-07-01,2026-07-10,,unverified,,runtime_error,First attempt failed at runtime,catalyst300_dev/p1_results.txt,reported_only
+initial,P1,regular,9816027053132b407c82cd1406327b02,full,unknown,,,,,2026-07-01,2026-07-10,,unverified,,pass,Regular session,catalyst300_dev/p1_results.txt,reported_only
+initial,P1,early close,270e2eec2df76e5a948b6c466bc65d63,full,unknown,,,,,2026-07-01,2026-07-10,,unverified,,pass,Early-close session,catalyst300_dev/p1_results.txt,reported_only
+initial,P2,dailyonly,d49ceb7e,prefix,unknown,,,,,2025-07-01,2025-07-08,,unverified,,pass,Daily-only check,catalyst300_dev/p2_results.txt,reported_only
+initial,P2,minute-clock,6506f96a,prefix,unknown,,,,,2025-07-01,2025-07-08,,unverified,,pass,Minute-clock check,catalyst300_dev/p2_results.txt,reported_only
+initial,P2,month-end,35b67678,prefix,unknown,,,,,2025-07-01,2025-07-08,,unverified,,pass,Month-end check,catalyst300_dev/p2_results.txt,reported_only
+initial,P3,fills,43d65561bfff381e3e1dc35c58a15e0c,full,unknown,,,,,2025-07-01,2025-07-08,,unverified,,pass,Market fills at the submission-minute price in the tested configuration,catalyst300_dev/p3_results.txt,reported_only
+initial,P4,v1,f200a0e5,prefix,unknown,,,,,2025-07-01,2025-07-08,v1,unverified,,runtime_error,Reported error,catalyst300_dev/p4_results.txt,reported_only
+initial,P4,v2,74a104ce,prefix,unknown,,,,,2025-07-01,2025-07-08,v2,unverified,,preserved_failure,Pending state registered after synchronous fill,catalyst300_dev/p4_results.txt,reported_only
+initial,P4,v3,7d16dcf9,prefix,unknown,,,,,2025-07-01,2025-07-08,v3,unverified,,pass,Sequential execution,catalyst300_dev/p4_results.txt,reported_only
+initial,P4,async,ddd3476d,prefix,unknown,,,,,2025-07-01,2025-07-08,,unverified,,pass,Sequential execution with async flag,catalyst300_dev/p4_results.txt,reported_only
+initial,P5,initial brokerage trial,22eff817,prefix,unknown,,,,,2025-07-01,2025-07-08,,unverified,,pass,Exact version and account configuration are absent from the visible summary,catalyst300_dev/p5_results.txt,reported_only
+initial,P5,initial brokerage error,56900c44,prefix,unknown,,,,,2025-07-01,2025-07-08,,unverified,,runtime_error,Exact version and account configuration are absent from the visible summary,catalyst300_dev/p5_results.txt,reported_only
+initial,P5,Alpaca trial,181426dade,prefix,unknown,,,,,2025-07-01,2025-07-08,,unverified,,alpaca_group_pass,Per-ID cash or margin mapping pending,catalyst300_dev/p5_results.txt,reported_only
+initial,P5,Alpaca trial,b1f5cd97,prefix,unknown,,,,,2025-07-01,2025-07-08,,unverified,,alpaca_group_pass,Per-ID cash or margin mapping pending,catalyst300_dev/p5_results.txt,reported_only
+initial,P6,v1,d961e130,prefix,unknown,,,,,2026-06-15,2026-06-30,v1,unverified,,runtime_error,Reported error,catalyst300_dev/p6_results.txt,reported_only
+initial,P6,v2,3289c39e,prefix,unknown,,,,,2026-06-15,2026-06-30,v2,unverified,,pass,Same-symbol dual-resolution and dividend probe,catalyst300_dev/p6_results.txt,reported_only
+initial,P7,sync-async,b6c3a5775bd4b68bebb920a639d7eadd,full,unknown,,,,,2025-07-01,2025-07-08,,unverified,,a2_a3_refuted,Async flag was a no-op in the tested backtest,catalyst300_dev/p7_results.txt,reported_only
+initial,P8,v1,8852a530,prefix,unknown,,,,,,,v1,unverified,,preserved,Initial MOC iteration,catalyst300_dev/p8_results.txt,reported_only
+initial,P8,w1,dcfb366d,prefix,unknown,,,,,2025-07-01,2025-07-08,,unverified,,pass,First window,catalyst300_dev/p8_results.txt,reported_only
+initial,P8,w2,2a0689b8,prefix,unknown,,,,,2026-06-25,2026-07-07,,unverified,,pass,Second window,catalyst300_dev/p8_results.txt,reported_only
+initial,P9,cancel-semantics,8c80dfe36e648b3db876b982963fa00a,full,unknown,,,,,2025-07-01,2025-07-02,,unverified,,pass_a3_negative,No unresolved-order message at the end of the backtest,catalyst300_dev/p9_results.txt,reported_only
+r1,P3R1,v1,87b3148bd104cb044da669d07b48776c,full,probe=p3r1,,,,,2025-07-01,2025-07-08,v1,unverified,,invalid,Invalid attempt retained,catalyst300_dev/p3r1_results.txt,reported_only
+r1,P3R1,v2,5d30b54d344edfbb870f99b0149299a4,full,probe=p3r1,,,,,2025-07-01,2025-07-08,v2,unverified,,runtime_error,Reported error,catalyst300_dev/p3r1_results.txt,reported_only
+r1,P3R1,v3,078bef4d99d97936f9496ed9d5ff66e0,full,probe=p3r1,,,,,2025-07-01,2025-07-08,v3,unverified,,diagnostic,Intermediate diagnostic,catalyst300_dev/p3r1_results.txt,reported_only
+r1,P3R1,v4,d58f2842111e7d6f2d349d8e89e94c40,full,probe=p3r1,,,,,2025-07-01,2025-07-08,v4,unverified,,canonical,"Eight orders and eight fills, with T-5 and T-2 comparisons",catalyst300_dev/p3r1_results.txt,reported_only
+r1,P4R1,v1,b992c59789e70f546bd962fa115d4d3e,full,probe=p4r1,,,,,2025-07-01,2025-07-08,v1,unverified,,preserved_failure,Broken by synchronous fill behavior,catalyst300_dev/p4r1_results.txt,reported_only
+r1,P4R1,v2,a969bd647987ce2887888ca9269b49fc,full,probe=p4r1,,,,,2025-07-01,2025-07-08,v2,unverified,,runtime_error,Reported error,catalyst300_dev/p4r1_results.txt,reported_only
+r1,P4R1,v3,e1990bdeae3746553c852214f80ea70d,full,probe=p4r1,,,,,2025-07-01,2025-07-08,v3,unverified,,canonical,Ten orders and reported Q1-Q5 checks,catalyst300_dev/p4r1_results.txt,reported_only
+r1,P5R1,A first attempt,1e0a808aa798d53b7e5068b61e347fe9,full,"probe=p5r1,p5r1_cfg=A",,,,,2025-07-01,2025-07-02,,unverified,,runtime_error,Initial configuration A attempt,catalyst300_dev/p5_r1d_results.txt,reported_only
+r1,P5R1,A,5e1f313542c6318d23db826597ea8280,full,"probe=p5r1,p5r1_cfg=A",,,,,2025-07-01,2025-07-02,,unverified,,matrix_run,Default margin configuration,catalyst300_dev/p5_r1d_results.txt,reported_only
+r1,P5R1,B,be8e33686c74fb6593e473e88e030014,full,"probe=p5r1,p5r1_cfg=B",,,,,2025-07-01,2025-07-02,,unverified,,matrix_run,Default cash configuration,catalyst300_dev/p5_r1d_results.txt,reported_only
+r1,P5R1,C,4ef10722578fbe22f08a0f8a92fad1a5,full,"probe=p5r1,p5r1_cfg=C",,,,,2025-07-01,2025-07-02,,unverified,,matrix_run,Alpaca margin configuration,catalyst300_dev/p5_r1d_results.txt,reported_only
+r1,P5R1,D,9d8bb94edad86482d990dd2872c2c7d4,full,"probe=p5r1,p5r1_cfg=D",,,,,2025-07-01,2025-07-02,,unverified,,matrix_run,"Alpaca cash request, effective margin reported",catalyst300_dev/p5_r1d_results.txt,reported_only
+r1,P6R1,v1,4b7b3b67eb8d79c7c37d0f4970b0b6c7,full,probe=p6r1,,,,,2024-06-03,2024-07-05,v1,unverified,,tail_cut,Persisted log truncated,catalyst300_dev/p6r1_results.txt,reported_only
+r1,P6R1,v2,900e61034970074c952af45bdde7794f,full,probe=p6r1,,,,,2024-06-03,2024-07-05,v2,unverified,,canonical,Gated logs and two orders,catalyst300_dev/p6r1_results.txt,reported_only
+r1,P8R1,v1,0264f1707fc40230f8b27b303c863e4a,full,probe=p8r1,,,,,2024-06-03,2024-07-05,v1,unverified,,runtime_error,Reported error,P8R1 run log, no standalone Object Store key identified,reported_only
+r1,P8R1,v2,a552199e5ecd11584ac8173a64dac3cd,full,probe=p8r1,,,,,2024-06-03,2024-07-05,v2,unverified,,runtime_error,Reported error,P8R1 run log, no standalone Object Store key identified,reported_only
+r1,P8R1,v3,89445fb21dc461fb61dcd9a6e922ec2b,full,probe=p8r1,,,,,2024-06-03,2024-07-05,v3,unverified,,runtime_error,Reported error,P8R1 run log, no standalone Object Store key identified,reported_only
+r1,P8R1,v4,dc5af8daec7cafbb1f87a4045580d732,full,probe=p8r1,,,,,2024-06-03,2024-07-05,v4,unverified,,guard_defect,Pre-close cancel-all removed a valid MOC,P8R1 run log, no standalone Object Store key identified,reported_only
+r1,P8R1,v5,4145d9bf428628f6ff673492f0d03ea2,full,probe=p8r1,,,,,2024-06-03,2024-07-05,v5,unverified,,canonical,"Five orders, nine attempts and three gate passes",P8R1 run log, no standalone Object Store key identified,reported_only
