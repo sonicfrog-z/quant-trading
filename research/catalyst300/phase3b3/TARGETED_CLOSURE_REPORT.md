@@ -1,0 +1,26 @@
+# Phase 3B-3 targeted acceptance closure — Mia final chat delivery
+
+Provenance: user-provided final report; normalized formatting, not original Object Store bytes. Directive C1–C6 only then STOP. Mia declared C1–C6 closed; independent review is separate. Reported trading identity: End $257,534.29, 52 orders, DD 13.600%, p .065244 where trading applies. G1 43/43 unchanged; G3 corrected live_start to 20240603; G4-A complete claimed, G4-B deferred; G6 unchanged; G7 B1 $254,400.06 / B2 $257,208.02 / tail $257,534.29; G8 GitHub provenance correction.
+
+## C1 — decision-date identity and faults
+R-ME-1 v3 `97170567`, me_validator=1; 9-ticker book IWB QQQ XLE TQQQ CAOS DBMF PDBC SGOL BIL, DGS3MO/SPY test-only as reported. Report says 41 monthly decision dates exact 2023-05-01..2026-07-01, 0 missing/extra/mismatch, signal cell/effective allocation exact, sl=armed throughout, checks=42 (41 decisions+boot), 52 orders. Date count and SL wording require ledger reconciliation. v1 `800b0a14`, v2 `dced8d53` failed diagnostic bugs, preserved not counted. Four-page order ledger: month-start MOC, TQQQ +2813 2023-12-01/-2813 2024-03-01; +2428 2025-06-02/-2428 2025-08-01; QQQ slices ±176, ±154,+152; defensive flips 2025-04-01 and 2026-04-01; last order 2026-07-01.
+
+R-ME-2b `deee9a0b`, force_bar_stale=5: pause 2023-04-03 09:45 with IWB/QQQ/BIL me_session plus no_px=6 stale; recovery 04-04 sig=202303 cell up-above-rising, sl armed, XLE 1.0, hold; same stats. Only 3 of 9 tickers shifted so legacy gate co-fires; cannot isolate strict validator. R-ME-2 `8a1a3f2b`, force_bar_stale=3: no-op 04-03 minus 3 days=03-31 final session, tolerance branch. At 09:45 latest daily bar prior session; seven-calendar-day freshness policy around that.
+
+## C2 — counters
+`8c35aee8`: md_calls=917 submits=18 early=0 late=0 tmin=09:45 tmax=09:45; daily rows=877 uniq=877. Claimed 42 executed bodies amid 917 calls; 09:45 created / MOC 16:00 fill (UTC seasonal offsets); 2023-03-06 boot pause -> 03-07 next tick. Report claimed original 43 tests cover all five boundaries (not supported by independently inspected original test suite). Continuous-run counters do not establish arbitrary intraday startup or brokerage restart.
+
+## C3 — G4-A/B
+G4-A reported complete: B2, G7-R3, PARITY, 4-page order ledger. Mia characterized G4-B as extended-history pre-2023 harness parity for E1 (2013–2026 stress narrative), deferred as compute/log heavy. Independent review corrects definition to RAW minute execution plus ADJUSTED completed daily signal equivalence, not synthetic extended-history parity.
+
+## C4 — brokerage
+R-BM `e3be5acd` default and R-BM2 `4ae21fca` Alpaca: nine tickers BpsFeeModel(0)/BpsSlippageModel(2bp), synthetic overrides. Earlier MOC-unsupported claim retracted: R-BM2 accepted simulated MOC with canonical fills. Actual account eligibility unverified, 0/2bp research assumptions. No live behavior proved.
+
+## C5 — metrics and data
+R-C5-MET v2 `edf358c6` compute_stats from re-derived data, 877 NAV rows/876 returns. E0 total 1.5753, CAGR 31.28%, vol 18.66%, sharpe0 1.553, sharpe_rf 1.308, sortino 2.262, calmar 2.300, DD 13.60% daily/10.42% month-end, avg invested .952; all nine statistics equal banked G7 as reported. QQQ total 1.4069, CAGR 28.75%, vol 20.03%, sharpe0 1.361, sharpe_rf 1.133, sortino 1.928, DD 22.77%/10.08%; avg invested 1.000 asset metric meaningless. Beta .3161, corr .3395, n=876, me_mean .001149 vs q_mean .001082, p .065244 reported. Asset QQQ distinct from investable B&H. Eight contiguous windows W1b–W8 `date,eq,cash,qqq_close,dgs3mo_yield`; Saturday yield rows kept, holiday midnight observations omitted as not read by stats; daily RF `(1+y/100)^(1/252)-1` keyed by obs date. Row data in backtest logs, manifest `catalyst300_dev/phase3b3_c5_manifest.txt` reportedly readback verified. End 08-31 $257,208.02, 09-01 $257,534.29. W1 `97ba2764` cap cut superseded by W1b overlap checked. Raw rows not supplied.
+
+## C6 — corrections/scope
+C6-1 G3 live_start=20240603, not 20240617 (initial report also said 20240604); C6-2 bootstrap vs restart wording corrected, though A/B/C are cold bootstrap, not actual existing-account restarts; C6-3 old 536B main.py GitHub b4f755d7 blob ebabc213. Phase 3B-3 C1–C6 only; E1–E3, timing, buffer, frozen/GitHub writes, brokerage connection and paper/live out of scope.
+
+## Limitations and run inventory
+Co-firing gate; QQQ avg invested meaningless; holiday RF omission; account eligibility; G4-B deferred; p>.05; 14 identity runs reported, failed/cut preserved. Runs: ME1 v1 `800b0a14` failed, v2 `dced8d53` failed, v3 `97170567`; BM `e3be5acd`, BM2 `4ae21fca`; ME2 `8a1a3f2b`, ME2b `deee9a0b`; MET v1 `ab847d38` failed, v2 `edf358c6`; W1 `97ba2764` cut, W1b `412a2a4f`, W2 `de21f46a`, W3 `e9423fe4`, W4 `226d53c8`, W5 `2779552e`, W6 `2811a802`, W7 `a96444d3`, W8 `79efbce0`; C2 `8c35aee8`. Prior anchors B0 `bc7f3067`, B1 `52574ad4`, B2 `59c9efaa`, G1 `7a13d7b9`, G3 `b3dc66cf`, G6-R2 `49b00cbe`, G6-R3 `ff463960`, G7 `8fb92b25`/`bfa1c881`, G7-R3 `0b504bc9`. Evidence also banked `catalyst300_dev/phase3b3_report_v1.txt` as reported. STOP; main.py reported 20,624 B (actual export 20,625 B); no deployment or Phase 3C authorization in Mia's report.

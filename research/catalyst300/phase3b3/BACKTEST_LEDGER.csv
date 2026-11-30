@@ -1,0 +1,47 @@
+phase,run,backtest_id_or_prefix,id_status,reported_disposition,reported_parameters_partial,notes
+prior,B0 GATE7,bc7f3067595b840d9b7585d9107d785e,full,reported historical,5% buffer,archived end 251675.96; conflicting R0 attribution
+prior,B1 frozen-native,52574ad44f334cdfb0ebc04c9151b94e,full,reported,variant=p1c,254400.06
+prior,B2 A4,59c9efaaa486d757b134e29bf6216151,full,reported,not_supplied,257208.02 08-31
+prior,R1 PARITY,9b0362d4,prefix,reported,not_supplied,B2 identity
+implementation,V0,0abeda00,prefix,reported pass,not_supplied,257534.29
+implementation,V1a,cf81b180,prefix,invalid probe,not_supplied,log evidence reported valid
+implementation,V1b,779ed796,prefix,reported,not_supplied,
+implementation,V1c,59fa4a16,prefix,reported,not_supplied,CAOS boot
+implementation,V3,a9c1560e,prefix,reported,not_supplied,
+implementation,V4,455fb9f7,prefix,failed,not_supplied,
+implementation,V4b,9af5c6ac,prefix,reported,not_supplied,
+implementation,V5,,not_supplied,not detailed,not_supplied,ID not supplied
+implementation,V6,,not_supplied,not detailed,not_supplied,ID not supplied
+implementation,V7,,not_supplied,not detailed,not_supplied,ID not supplied
+implementation,V8,,not_supplied,not detailed,not_supplied,ID not supplied
+implementation,V9,,not_supplied,not detailed,not_supplied,ID not supplied
+implementation,G1,7a13d7b9aa175422ec5c51c6ead0950f,full,pass reported,not_supplied,43/43
+implementation,G3,b3dc66cf854ddda962a7b7234e262b6e,full,pass reported,live_start=20240603,corrected; cold bootstrap; 160283.98
+implementation,G6 R2,49b00cbe,prefix,pass reported,Alpaca Margin,simulated identity
+implementation,G6 R3 failed 1,da14461a,prefix,failed,not_supplied,
+implementation,G6 R3 failed 2,8856bc1e,prefix,failed,not_supplied,
+implementation,G6 R3 failed 3,a23b65fe,prefix,failed,not_supplied,
+implementation,G6 R3,ff463960,prefix,pass reported,QQQ B&H,240448.01
+implementation,G7 initial,8fb92b25,prefix,log capped,not_supplied,
+implementation,G7 E0,bfa1c881193b256100b8f3754869c29f,full,pass reported,p1c; strategy; fee_bps=0; slippage_bps=2; buffer=5%; diag_g7=1; quiet_log=1,257534.29
+implementation,G7 R3 initial,ccc0146c,prefix,failed,not_supplied,
+implementation,G7 R3,0b504bc959b4e5a6b591b786566e17f9,full,pass reported,QQQ B&H,rf Sharpe missing before C5
+closure,R-ME-1 v1,800b0a14,prefix,failed,not_supplied,diagnostic
+closure,R-ME-1 v2,dced8d53,prefix,failed,not_supplied,diagnostic
+closure,R-ME-1 v3,97170567,prefix,pass reported,me_validator=1,52 orders; default off in actual export
+closure,R-BM,e3be5acd,prefix,pass reported,default brokerage,0bp fee/2bp slip overrides
+closure,R-BM2,4ae21fca,prefix,pass reported,Alpaca brokerage,0bp fee/2bp slip overrides
+closure,R-ME-2,8a1a3f2b,prefix,no-op reported,force_bar_stale=3,final session tolerance
+closure,R-ME-2b,deee9a0b,prefix,pass reported,force_bar_stale=5,co-firing gate
+closure,R-C5-MET v1,ab847d38,prefix,failed,not_supplied,
+closure,R-C5-MET v2,edf358c6,prefix,pass reported,c5_metrics=1 (source hook; exact parameter set not supplied),877 NAV/876 returns
+closure,W1 v1,97ba2764,prefix,truncated,not_supplied,superseded
+closure,W1b,412a2a4f,prefix,export reported,not_supplied,raw rows not supplied
+closure,W2,de21f46a,prefix,export reported,not_supplied,raw rows not supplied
+closure,W3,e9423fe4,prefix,export reported,not_supplied,raw rows not supplied
+closure,W4,226d53c8,prefix,export reported,not_supplied,raw rows not supplied
+closure,W5,2779552e,prefix,export reported,not_supplied,raw rows not supplied
+closure,W6,2811a802,prefix,export reported,not_supplied,raw rows not supplied
+closure,W7,a96444d3,prefix,export reported,not_supplied,raw rows not supplied
+closure,W8,79efbce0,prefix,export reported,not_supplied,raw rows not supplied
+closure,C2,8c35aee8,prefix,pass reported,not_supplied,continuous scheduling counters
