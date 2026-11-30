@@ -1,0 +1,27 @@
+run_label,backtest_id_or_prefix,id_status,reported_disposition,reported_parameters_partial,notes
+HASHDIFF-1,4050323a16d24dce3fc960aa08efaba7,full,reported hash verified,no parameterSet; in-code defaults,HD-1 flat zero orders
+HASHDIFF-2,0da738ab583a7b7db7b33229e6da69ca,full,reported hash verified,not supplied in chat,earlier complete implementation report supplies full ID
+HASHDIFF-3,dce2f931ec1637571ebecff217d74d3c,full,reported hash verified,not supplied in chat,earlier complete implementation report supplies full ID
+HASHDIFF-4,b863a52e6b8f5c3713a458878e08a832,full,reported hash verified,not supplied in chat,earlier complete implementation report supplies full ID
+HASHDIFF-5,b3b315840d8da7284ed6d1e6031106c4,full,reported hash verified,not supplied in chat,earlier complete implementation report supplies full ID
+HASHDIFF-6,f6a52b0d685598cf825f03b606d4fbc2,full,reported hash verified,not supplied in chat,earlier complete implementation report supplies full ID
+HASHDIFF-7,acd1d38946cca3562b5b03994e19ca83,full,reported hash verified,not supplied in chat,earlier complete implementation report supplies full ID
+CANONICAL-REG,52574ad44f334cdfb0ebc04c9151b94e,full,reported parity,variant=p1c; compare_with=1 (reported subset),"$254,400.06; 52 orders"
+SLTESTS,c0f56c99f0796cba94bddf9e8e5f1289,full,43/43,mode=sl_tests,
+LIVE-A,d45e56f111a3109088e62900f470fcde,full,runtime error,not supplied in chat,multiple inheritance
+LIVE-A2,2336b2697743fb685b74591c6b909a6d,full,runtime error,not supplied in chat,_live_fills uninitialized
+LIVE-A3,676eec054cb9f39ab2ba1431142bd294,full,superseded divergence,not supplied in chat,64 orders; 4 IBP rejects
+LIVE-A4,59c9efaaa486d757b134e29bf6216151,full,reported pass,default start 2023-03-06,"$257,208.02; 52 orders"
+LIVE-B,9cbb572b088adcce14e5727482f94ca3,full,reported cold bootstrap,live_start=20240617,34 orders
+LIVE-C,9bffd73e65a2ac6ec1e492f30816fc24,full,reported cold bootstrap,live_start=20250602,18 orders
+T1-error,dc77ff73,prefix,runtime error,not supplied in chat,missing _live_replay_gaps
+T1 forced halt,336ad172,prefix,reported pass,force_halt=1 (source test flag; exact run set not supplied),0 orders
+T2-old,69e6eb98b54c27d166b0ca43f37cdff5,full,superseded,not supplied in chat,open BIL order incorrectly allowed; ID in R1 source L408
+T2 foreign open order,3c0f21c8,prefix,reported pass,not supplied in chat,0 strategy orders
+T4 v1,,missing,superseded,not supplied in chat,resting foreign order canceled by liquidate path
+T4 foreign holding v2,5c8505e7,prefix,reported pass,not supplied in chat,blocked
+T8 v1,,missing,superseded,not supplied in chat,breaker executed pre-boot
+T8 stale T5YIE v2,cfc6a34b,prefix,reported pass,not supplied in chat,0 orders
+SYNTH,c1de3028,prefix,reported 10/10,not supplied in chat,synthetic checks
+PARITY,9b0362d4,prefix,reported pass,not supplied in chat,"$257,208.02; 52 orders"
+CANON-EXP,c088ae52,prefix,reported pass,not supplied in chat,26th addendum; same live-path result

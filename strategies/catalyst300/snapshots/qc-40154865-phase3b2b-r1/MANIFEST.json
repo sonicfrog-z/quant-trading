@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "manifest_type": "full_quantconnect_project_source_export",
+  "snapshot_label": "qc-40154865-phase3b2b-r1",
+  "quantconnect_project_id": "40154865",
+  "quantconnect_project_name": "Catalyst 300 - DEV",
+  "source_archive": "project(9).zip",
+  "source_archive_sha256": "405df524e13917996003d4566e72d22466e8338efad3ef6a1a6157a09b6b7352",
+  "source_file_count": 10,
+  "source_size_bytes": 120210,
+  "status": "SOURCE_EXPORT_VERIFIED / HISTORICAL_RUN_PROVENANCE_INCOMPLETE / NOT_APPROVED_FOR_DEPLOYMENT",
+  "phase_status": "CONDITIONALLY_ACCEPTED_FOR_REGRESSION",
+  "files": [
+    {
+      "file": "catalyst300_baseline.py",
+      "zip_path": "project/catalyst300_baseline.py",
+      "size_bytes": 2823,
+      "sha256": "fb89f040064ae841136b47f2bf22b27ea3405d77c78a56ffb48bd0f17b7ce12a",
+      "git_blob_sha1": "04ae4fd1163e80d10fcea9f8c061c31e2e5ba52f"
+    },
+    {
+      "file": "catalyst300_core.py",
+      "zip_path": "project/catalyst300_core.py",
+      "size_bytes": 10329,
+      "sha256": "f3dec66a77b819058d3241cbc85952220cd7498fbb68bb6e18f692de981a5375",
+      "git_blob_sha1": "8e9a4caa752b4e648817db0031f700a0bd674b15"
+    },
+    {
+      "file": "catalyst300_frozen_main.py",
+      "zip_path": "project/catalyst300_frozen_main.py",
+      "size_bytes": 30290,
+      "sha256": "0958ac62105207a5bd01c1d6cfd1290b3e44c3f41d8de2916832e4d2332b0d91",
+      "git_blob_sha1": "5171cd5d0bfb40d115c7353659299bb0591666ef"
+    },
+    {
+      "file": "catalyst300_live.py",
+      "zip_path": "project/catalyst300_live.py",
+      "size_bytes": 30320,
+      "sha256": "8640921f1d9cc108b92456cc5fd4b54598de0c23f438f19a0c540d0d09081b68",
+      "git_blob_sha1": "1f92d9fbb532cd434fd65314ec19bc278ace5a26"
+    },
+    {
+      "file": "catalyst300_perf.py",
+      "zip_path": "project/catalyst300_perf.py",
+      "size_bytes": 7143,
+      "sha256": "cca05b2dc1194ea596b7a824c26a17a100b6712d3a2325d90fa1e256e6dbb9ae",
+      "git_blob_sha1": "028c9f41eee226ee62f1c6e6c9859ca18d5f4b0e"
+    },
+    {
+      "file": "catalyst300_recon.py",
+      "zip_path": "project/catalyst300_recon.py",
+      "size_bytes": 20893,
+      "sha256": "d33fae30e4a606d3daf0166a23df488e72779dbfbf1ba27207242d406136e0c0",
+      "git_blob_sha1": "94fd48e92342f7fabc0c422014dbcbff284481b3"
+    },
+    {
+      "file": "catalyst300_tests.py",
+      "zip_path": "project/catalyst300_tests.py",
+      "size_bytes": 16137,
+      "sha256": "5daa311f0f25318ffde11d94cb44006d7dbb465d71e2fe206edba4d19dc97155",
+      "git_blob_sha1": "bbba1a8d922c7e29c9fab4555855daf41dbf7ac2"
+    },
+    {
+      "file": "main.py",
+      "zip_path": "project/main.py",
+      "size_bytes": 536,
+      "sha256": "181656db58ab1f8903a27ca96ea6a07b63601bbca21282adff96cb5783cfea46",
+      "git_blob_sha1": "ebabc213bed449f92638184ea110a6bc61c9c3ff"
+    },
+    {
+      "file": "mia.ipynb",
+      "zip_path": "project/mia.ipynb",
+      "size_bytes": 710,
+      "sha256": "ed2503f85875c99f794c12c92d4d70d0ce3f265fc1fb074e8822022358dfb9c0",
+      "git_blob_sha1": "228cd0f1805578c9a934ca265732b922bfd4c35c"
+    },
+    {
+      "file": "research.ipynb",
+      "zip_path": "project/research.ipynb",
+      "size_bytes": 1029,
+      "sha256": "af27200522531d426185f4daa25d23610c164134e3ab7fdf38919616d0d5b344",
+      "git_blob_sha1": "39dfbd56ecb263c134f7b213738cbf8a4799e1e0"
+    }
+  ]
+}

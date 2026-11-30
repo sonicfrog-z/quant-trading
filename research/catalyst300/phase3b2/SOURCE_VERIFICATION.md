@@ -1,0 +1,5 @@
+# Source verification
+
+Independent checks on actual ZIP bytes: project(8).zip SHA-256 9b4cb57cba299844251f9a91bb2c76fbcc99210ddbd2cfe38fa859226592c81a; project(9).zip SHA-256 405df524e13917996003d4566e72d22466e8338efad3ef6a1a6157a09b6b7352. Each ten files, eight Python files; all eight AST parses passed per export. Nine unchanged files, only catalyst300_live.py differs (15,744 → 30,320 bytes). Latest core tests independently executed 43/43. File-level full SHA-256 and Git blob SHA-1 in snapshot manifests.
+
+RQ3-FINAL original main.py SHA-256 6041c09f8775390a217a199f817c887109e0987c131bf764b4ab090e6f635969 (30,278 B). Current catalyst300_frozen_main.py 30,290 B differs only by moving import of P2a2Harness to research branch; reversal verified against frozen hash in independent review. Core, baseline, perf, recon, tests match archived manifest. Reported mock checks previously reproduced R1 P1/P2/P3 with mocked dependencies. Source hashes attest only current export, not all historical code at time of each backtest. No LEAN compile or independent QC backtest performed here.

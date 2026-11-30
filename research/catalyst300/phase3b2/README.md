@@ -1,0 +1,5 @@
+# Catalyst 300 — Phase 3B-2 archive
+
+Status: `PHASE_3B2B_CONDITIONALLY_ACCEPTED_FOR_REGRESSION`; `NOT_APPROVED_FOR_DEPLOYMENT`. DEV 40154865; frozen QC 39591404 unchanged per Mia. Source exports project(8).zip (implementation) and project(9).zip (R1). Only catalyst300_live.py changed between exports. This archive is a research snapshot, not a strategy release. No live/paper orders, no buffer change; full custom engine cancelled in favor of LEAN-first minimal code.
+
+The assessment summary, delivered implementation report, R1 chat report and archive-record summary document the research. See INDEPENDENT_REVIEW.md, SOURCE_VERIFICATION.md, BASELINE_DEFINITIONS.md and PHASE3B3_HANDOFF.md for independent findings. BACKTEST_LEDGER.csv is a reconstruction from delivered material, not the complete banked ledger; EVIDENCE_INDEX.md explains missing artifacts. Do not treat this archive as complete historical run-to-source reproducibility. Final execution policy and cash-buffer optimization remain Phase 3C.
