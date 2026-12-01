@@ -1,0 +1,21 @@
+run,backtest_id_or_prefix,id_status,slippage_bps,ending_nav,lean_sharpe,maxdd_pct_magnitude,orders,sharpe_rf0_daily,sharpe_historical_rf_daily,disposition,provenance
+E2 canonical,74cad04a4b7cb969bbc40a714059c408,full,2,265564.87,1.128,14.9,52,NA,NA,reference,Mia reports/addendum; no independent LEAN rerun
+E2 stress,a07395c5a12cd6c2885ff6e4b37da435,full,50,238267.69,0.957,16.9,52,NA,NA,reference,Mia reports/addendum; no independent LEAN rerun
+D-R0 v1,47c6cf35,prefix,,,,,,NA,NA,superseded cutoff bug,Mia reports/addendum; no independent LEAN rerun
+D-R0 v2,ffe3c165,prefix,,,,,,NA,NA,superseded stale advancement,Mia reports/addendum; no independent LEAN rerun
+D-R0 v3,9a7c92bafeff610d2066e5804f701a01,full,2,,,14.9,52,NA,NA,reported identity with E2 orders; endpoint differs,Mia reports/addendum; no independent LEAN rerun
+D-R1 T-5,96d5fed5358976c8ff9ac7a84579bf79,full,2,267866.96,1.141,14.9,52,NA,NA,reference,Mia reports/addendum; no independent LEAN rerun
+D-R2 T-10,31df1328816a29f3c193621f917460f2,full,2,267091.24,1.136,15,52,NA,NA,reference,Mia reports/addendum; no independent LEAN rerun
+halt_b,a18a525d1add5c0b99f2a9df5652c76a,full,2,131371.55,,,2,NA,NA,prevention; incomplete,Mia reports/addendum; no independent LEAN rerun
+dup_cb,c6f2de4b41a4d5235844a47d48fa7848,full,2,,,,,NA,NA,reported identity,Mia reports/addendum; no independent LEAN rerun
+stale_px,7b669130c0074b6fbb9d421604b46f95,full,2,,,,,NA,NA,reported identity,Mia reports/addendum; no independent LEAN rerun
+post_cutoff,7761c25bb1d43df01e66658ce83060f1,full,2,270866.96,1.161,,53,NA,NA,reported next session,Mia reports/addendum; no independent LEAN rerun
+foreign,09d0dcb9b7507ca14ebe1a8e73a82772,full,2,,,,1,NA,NA,outer guard; not completed,Mia reports/addendum; no independent LEAN rerun
+nocash_sell,c171c7d1e62178435f17930dff438229,full,2,,,,,NA,NA,reported identity,Mia reports/addendum; no independent LEAN rerun
+D-R1 stress,c90459321ae67dccfd50bfe34083dec0,full,50,240335.96,0.970,16.9,52,NA,NA,reported,Mia reports/addendum; no independent LEAN rerun
+D4 TESTS-1,c0394b913c2113cbc8375ef18cc22e05,full,2,267091.24,,,52,NA,NA,21/28 reported; failed retained,Mia reports/addendum; no independent LEAN rerun
+D4 TESTS-2,1933dd61c41c19c14052b890206aeb88,full,2,267091.24,,,52,NA,NA,superseded; log cap,Mia reports/addendum; no independent LEAN rerun
+D4 TESTS-3,d5703cb63efa139252779d2de1cbae35,full,2,267091.24,,,52,NA,NA,partial log coverage,Mia reports/addendum; no independent LEAN rerun
+D4 TESTS-4-C,784bd4fd4e7c8df5d7f0d1354df54c30,full,2,267091.24,,,52,NA,NA,C suite 8/8 reported,Mia reports/addendum; no independent LEAN rerun
+D4 REG-1,374aa12ef4a9d3470f1cbbde2dc72947,full,2,267091.24,1.136,15,52,NA,NA,reported; corrections required,Mia reports/addendum; no independent LEAN rerun
+D4 REG-50BPS,b927920a8afd64331d8643245e42431a,full,50,239620.47,0.965,17,52,NA,NA,reported; corrections required,Mia reports/addendum; no independent LEAN rerun

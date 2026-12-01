@@ -1,0 +1,7 @@
+lost_incomplete {'state': 'INCOMPLETE', 'active': None, 'recovery_calls': 0}
+false_complete {'state': 'COMPLETE', 'active': None, 'open_orders': 1, 'filled': 0}
+foreign_cancel [('cancel', 9)]
+fill_forward (True, 0.0)
+unknown_buy {'calls': [('market', 'XLE', -10)], 'buy_refs': 0, 'state': 'COMPLETE'}
+budget_refund {'calls': [('market', 'QQQ', -10)], 'replacements': 0, 'round_log_count': 0}
+deferred_advance {'during_callback': [], 'after_on_data': [('market', 'XLE', 10)], 'state': 'COMPLETE'}
