@@ -1,0 +1,67 @@
+run,backtest_id,id_completeness,disposition,buffer_percent,slippage_bps,ending_nav_reported,orders_reported,notes
+E0 historical,bfa1c881193b256100b8f3754869c29f,full,reference,5,2,257534.29,52,
+E0 corrected,44a238d57033c3d3b06c786ba11701a9,full,identity,5,2,257534.29,52,
+G4B V6,33e64efd129154a2365d3e6c6a621e34,full,signal pass,5,2,257534.29,52,
+R1,933fb7e540f2f4221ccf721551a311e1,full,failed,,,,,runtime error
+R2,b5b55092b45a32bea9db9c75438972b6,full,superseded,,,,,raw replay
+R4,1bff527d,prefix,identity,,,,,E1-A
+R5,5ea8270b,prefix,identity,,,,,diagnostic mismatch
+R6,53231a45,prefix,signal pass,,,,,FILLS close equality inappropriate
+E1-B,f609ae1a,prefix,comparison,,,,,T-2
+A-ALPACA,ce405b66,prefix,identity,,,,,simulated model
+C-FRICTION50,e057d4a2,prefix,fee stress,,,,,50bp fees not slip
+B0,8e1ae0d2d400b428957505fe98b56018,full,FAIL,0,2,253821.14,45,
+B0 trace,1e2da399105367d7c27746f5b6d7e8de,full,FAIL,0,2,253821.14,45,
+BUF025,b69f4256,prefix,pass,0.25,2,268667.74,52,
+BUF05,1ffdb1cf,prefix,pass,0.5,2,268039.2,52,
+BUF1,d29e1a12,prefix,pass,1,2,266851.55,52,
+BUF15,c8413270,prefix,pass,1.5,2,265655.19,52,
+B2,9a2b1286,prefix,pass,2,2,264392.72,52,
+R3 E1-A,7243814c,prefix,pass,5,2,257268.36,52,
+SL50-025,c4b5ba9a,prefix,FAIL,0.25,50,186095.31,38,
+SL50-05,eb1f5ff4,prefix,FAIL divergent,0.5,50,219229.46,52,
+SL50-1,20f5cbd7,prefix,pass,1,50,239496.34,52,
+SL50-2,dd6297a8,prefix,pass,2,50,237617.02,52,
+SL50-5,db0d2ecb,prefix,pass,5,50,231897.29,52,
+unit error,29003145,prefix,invalid,,,,,buffer units
+PROBE-3,783cb8b9,prefix,invalid,,,,,marketable sell limit
+PROBE-4,a42d1ffc,prefix,FAIL,,,,,unfunded buy cash -178853.57
+probe error 1,b8310b82,prefix,failed,,,,,scaffold
+probe error 2,aea016b6,prefix,failed,,,,,scaffold
+E1 diag,1b1bbacd,prefix,identity,,,,,log cap
+R-E2-1,,missing,failed,,,,,double buffer zero trades
+S1,22a08498,prefix,pass reported,,,,,hang
+S2,5a27c959,prefix,pass reported,,,,,half qty
+S3,983beee4,prefix,pass reported,,,,,synthetic reject record
+S4,fa301ea5,prefix,pass reported,,,,,"synthetic delay, 55 trades"
+S5,41cdff40,prefix,pass reported,,,,,duplicate callback
+S6,0838da72,prefix,failed,,,,,no cash stage A stall
+S6b,24dd89c7,prefix,fixed reported,,,,,retry stage A->B
+S7,bc335577,prefix,pass reported,,,,,gate rollback
+S1x,52adff9b,prefix,invalid,,,,,e2 omitted
+invalid probe,b7f652f9,prefix,invalid,,,,,as reported
+invalid probe,5033e673,prefix,invalid,,,,,as reported
+invalid probe,5053e673,prefix,invalid,,,,,as reported
+R-E2-2,74cad04a4b7cb969bbc40a714059c408,full,selected,1,2,265564.87,52,fee0 mode=e1a p1c e2=1 capsafe=1 g4b=1
+R-E2-2b,611b9611,prefix,identity,1,2,265564.87,52,
+R-E2-3,a07395c5a12cd6c2885ff6e4b37da435,full,stress pass reported,1,50,238267.69,52,
+E2 NAV W1a,1a866854,prefix,identity reported,1,2,265564.87,52,"15:59 NAV export, window evidence not supplied; see index"
+E2 NAV W1b,7d9e829d,prefix,identity reported,1,2,265564.87,52,"15:59 NAV export, window evidence not supplied; see index"
+E2 NAV W2,9581344e,prefix,identity reported,1,2,265564.87,52,"15:59 NAV export, window evidence not supplied; see index"
+E2 NAV W2b,3ea49f92,prefix,identity reported,1,2,265564.87,52,"15:59 NAV export, window evidence not supplied; see index"
+E2 NAV W3,1e31b5ac,prefix,identity reported,1,2,265564.87,52,"15:59 NAV export, window evidence not supplied; see index"
+E2 NAV W3b,e155e6c7,prefix,identity reported,1,2,265564.87,52,"15:59 NAV export, window evidence not supplied; see index"
+E2 NAV W4,7214d1c4,prefix,identity reported,1,2,265564.87,52,"15:59 NAV export, window evidence not supplied; see index"
+E2 NAV W5,aa7d139b,prefix,identity reported,1,2,265564.87,52,"15:59 NAV export, window evidence not supplied; see index"
+E2 NAV W5b,014501c1,prefix,identity reported,1,2,265564.87,52,"15:59 NAV export, window evidence not supplied; see index"
+E2 NAV W6,fa1e949c,prefix,identity reported,1,2,265564.87,52,"15:59 NAV export, window evidence not supplied; see index"
+E2 NAV W6b,b73f116e,prefix,identity reported,1,2,265564.87,52,"15:59 NAV export, window evidence not supplied; see index"
+E2 NAV W7,0e468df7,prefix,identity reported,1,2,265564.87,52,"15:59 NAV export, window evidence not supplied; see index"
+E2 NAV W7b,69247826,prefix,identity reported,1,2,265564.87,52,"15:59 NAV export, window evidence not supplied; see index"
+E1-A NAV W1,6d70867f,prefix,identity reported,1,2,266851.55,52,"15:59 NAV export, window evidence not supplied; see index"
+E1-A NAV W2,b8a8953c,prefix,identity reported,1,2,266851.55,52,"15:59 NAV export, window evidence not supplied; see index"
+E1-A NAV W3,292c9087,prefix,identity reported,1,2,266851.55,52,"15:59 NAV export, window evidence not supplied; see index"
+E1-A NAV W4,b8f1ef92,prefix,identity reported,1,2,266851.55,52,"15:59 NAV export, window evidence not supplied; see index"
+E1-A NAV W5,e54ee446,prefix,identity reported,1,2,266851.55,52,"15:59 NAV export, window evidence not supplied; see index"
+E1-A NAV W6,0b6ba3e0,prefix,identity reported,1,2,266851.55,52,"15:59 NAV export, window evidence not supplied; see index"
+E1-A NAV W7,0912a0b7,prefix,identity reported,1,2,266851.55,52,"15:59 NAV export, window evidence not supplied; see index"

@@ -1,0 +1,3 @@
+# Catalyst 300 DEV — Phase 3C final source snapshot
+
+Exact 17-file export from project 40154865, `project(20261201-052618).zip`; frozen 39591404 untouched (reported). See MANIFEST.json and SHA256SUMS.txt. Compare to Phase 3B-3: 9 unchanged, 2 modified, 6 new; this snapshot adds paths only. Research candidate E2, 1% buffer, T-5/T-3, p1c, not a production release. Preserve all research probes; do not enable live trading. See ../../../../research/catalyst300/phase3c/README.md for evidence and mandatory Phase 3D corrections. Source is archived without edits; report sizes may differ by one byte from export. No LEAN rerun or raw daily NAV in the export.
