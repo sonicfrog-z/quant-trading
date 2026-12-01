@@ -1,0 +1,169 @@
+{
+  "project": "Catalyst 300 - DEV",
+  "project_id": 40154865,
+  "frozen_project_id": 39591404,
+  "status": "PHASE_3D2R_SOURCE_VERIFIED_CORRECTIONS_STILL_REQUIRED",
+  "deployment_status": "NOT_APPROVED",
+  "source_archive": "project(20261201-220436).zip",
+  "source_archive_sha256": "47cd91019c162342719df97194cf6b262ef1915f4eb070d94b305570d99b6484",
+  "source_archive_bytes": 100316,
+  "source_file_count": 22,
+  "source_total_bytes": 323879,
+  "prior_archive_commit": "4b57b5d3ed58b109b8e5c3b9f3ff3b3bd7c97355",
+  "files": [
+    {
+      "file": "catalyst300_baseline.py",
+      "size_bytes": 2823,
+      "sha256": "fb89f040064ae841136b47f2bf22b27ea3405d77c78a56ffb48bd0f17b7ce12a",
+      "git_blob_sha1": "04ae4fd1163e80d10fcea9f8c061c31e2e5ba52f",
+      "change_vs_prior": "unchanged"
+    },
+    {
+      "file": "catalyst300_capsafe.py",
+      "size_bytes": 8702,
+      "sha256": "8c981da4f0bdd50f7d0d87c3f9109db284dcfed62ef812e64b021bc2bf33e451",
+      "git_blob_sha1": "9d4921beeb8bcdd3abf47c4c86fdfb769305c0b8",
+      "change_vs_prior": "unchanged"
+    },
+    {
+      "file": "catalyst300_core.py",
+      "size_bytes": 10329,
+      "sha256": "f3dec66a77b819058d3241cbc85952220cd7498fbb68bb6e18f692de981a5375",
+      "git_blob_sha1": "8e9a4caa752b4e648817db0031f700a0bd674b15",
+      "change_vs_prior": "unchanged"
+    },
+    {
+      "file": "catalyst300_d3.py",
+      "size_bytes": 29182,
+      "sha256": "e804cbb4da4dc340503d4cd994b69118e0f9e87ebe1e375a44669eea72e871eb",
+      "git_blob_sha1": "fe7732ae22dd005225467b64857c40e9a73f17fa",
+      "change_vs_prior": "modified"
+    },
+    {
+      "file": "catalyst300_d4.py",
+      "size_bytes": 30393,
+      "sha256": "1dd6edbce45d6bb85791bb0d27a6cee84f993bc688f3113ad3c0d84b4366fc12",
+      "git_blob_sha1": "d57d17e2f9a853675b50d884f4123bbd5d2de549",
+      "change_vs_prior": "modified"
+    },
+    {
+      "file": "catalyst300_d4_tests.py",
+      "size_bytes": 19091,
+      "sha256": "453d77cdf1ae10cf49391694ea2fe086141433c5f2d07ca6553868172dd737a4",
+      "git_blob_sha1": "260cb3a9a79ff0d742c9086e2461d9759549e123",
+      "change_vs_prior": "modified"
+    },
+    {
+      "file": "catalyst300_d4r_tests.py",
+      "size_bytes": 18067,
+      "sha256": "132636ef19200e2658c1ef4cc34a5178560634c87b39804691388353f479a014",
+      "git_blob_sha1": "77ff04e040a38b27b2d040909e8e36572c5802f7",
+      "change_vs_prior": "new"
+    },
+    {
+      "file": "catalyst300_e1.py",
+      "size_bytes": 15578,
+      "sha256": "17454ed00f5528d9ae68685fcaac7f544e17f52ec033f9cad752b0413a789b35",
+      "git_blob_sha1": "efd491868466956144d5898699bbc29ef2f74fa3",
+      "change_vs_prior": "modified"
+    },
+    {
+      "file": "catalyst300_e2.py",
+      "size_bytes": 17778,
+      "sha256": "e4d64cbf8e65fe7158cd5f9227c1d60351d81d0c39405831f61ebecb3e935fd7",
+      "git_blob_sha1": "1d413386deb99d05183fe3038b43b1e67c51997a",
+      "change_vs_prior": "modified"
+    },
+    {
+      "file": "catalyst300_frozen_main.py",
+      "size_bytes": 30290,
+      "sha256": "0958ac62105207a5bd01c1d6cfd1290b3e44c3f41d8de2916832e4d2332b0d91",
+      "git_blob_sha1": "5171cd5d0bfb40d115c7353659299bb0591666ef",
+      "change_vs_prior": "unchanged"
+    },
+    {
+      "file": "catalyst300_g4b.py",
+      "size_bytes": 16943,
+      "sha256": "6f715aff19943ea572add9f946eba1fc6b3971b76964f257fe5f4bffccbe5412",
+      "git_blob_sha1": "9608f7059605b6caf02097bb1fd98c52bbb38b80",
+      "change_vs_prior": "unchanged"
+    },
+    {
+      "file": "catalyst300_live.py",
+      "size_bytes": 30376,
+      "sha256": "0624d55b7e64e033df90879777eee4d807a5cfc4212032513c2f365981f7d74a",
+      "git_blob_sha1": "75b7d05c8d57c4338ff0113fcb6d4e8683814d59",
+      "change_vs_prior": "modified"
+    },
+    {
+      "file": "catalyst300_live_invalid.py",
+      "size_bytes": 1458,
+      "sha256": "3a4e469fefcc1a34a6ebe5296ae7ce217ac1498587c63e995ad295979726e0c6",
+      "git_blob_sha1": "c6bda32688490a04ae133aca2aeb04b80239e140",
+      "change_vs_prior": "new"
+    },
+    {
+      "file": "catalyst300_live_tests.py",
+      "size_bytes": 2844,
+      "sha256": "64c3b58d2b336cf8399b413aeae7d03443b13aa95a72ce72db8452cb39df8cbc",
+      "git_blob_sha1": "4379036b2e1a209c5a5a73e01a1d49c9034875ab",
+      "change_vs_prior": "unchanged"
+    },
+    {
+      "file": "catalyst300_minprobe.py",
+      "size_bytes": 6096,
+      "sha256": "874a2b0ad8ff60f647e86751fe6aa65650d245ef83798c7e66d0a8be13f96bbb",
+      "git_blob_sha1": "0f9f751d4fec23ecd38c1e8e3bc6a19114f9ca0b",
+      "change_vs_prior": "unchanged"
+    },
+    {
+      "file": "catalyst300_navlog.py",
+      "size_bytes": 7565,
+      "sha256": "2a2a11e5f6d62ce0b8a8a7d355e445be59cccac59dbf4e0e4fd95855993ced5d",
+      "git_blob_sha1": "441a7630ae5e613122592e93fbc1c6b3c5c16e69",
+      "change_vs_prior": "modified"
+    },
+    {
+      "file": "catalyst300_perf.py",
+      "size_bytes": 7143,
+      "sha256": "cca05b2dc1194ea596b7a824c26a17a100b6712d3a2325d90fa1e256e6dbb9ae",
+      "git_blob_sha1": "028c9f41eee226ee62f1c6e6c9859ca18d5f4b0e",
+      "change_vs_prior": "unchanged"
+    },
+    {
+      "file": "catalyst300_recon.py",
+      "size_bytes": 20893,
+      "sha256": "d33fae30e4a606d3daf0166a23df488e72779dbfbf1ba27207242d406136e0c0",
+      "git_blob_sha1": "94fd48e92342f7fabc0c422014dbcbff284481b3",
+      "change_vs_prior": "unchanged"
+    },
+    {
+      "file": "catalyst300_tests.py",
+      "size_bytes": 16137,
+      "sha256": "5daa311f0f25318ffde11d94cb44006d7dbb465d71e2fe206edba4d19dc97155",
+      "git_blob_sha1": "bbba1a8d922c7e29c9fab4555855daf41dbf7ac2",
+      "change_vs_prior": "unchanged"
+    },
+    {
+      "file": "main.py",
+      "size_bytes": 30344,
+      "sha256": "3e73d26e631193964b97a87decadd421ef2be4370269f09a529d211fad758af2",
+      "git_blob_sha1": "8aa496b867b4ae5fc73c1c642fc10a09889b5e0e",
+      "change_vs_prior": "modified"
+    },
+    {
+      "file": "mia.ipynb",
+      "size_bytes": 818,
+      "sha256": "d5e15c02b7c972d7cfc62811e923cf23d6799840b2a69639b6bc271baa49f28f",
+      "git_blob_sha1": "274b4d4cb7ee198f741c1682920b1860026237f8",
+      "change_vs_prior": "unchanged"
+    },
+    {
+      "file": "research.ipynb",
+      "size_bytes": 1029,
+      "sha256": "af27200522531d426185f4daa25d23610c164134e3ab7fdf38919616d0d5b344",
+      "git_blob_sha1": "39dfbd56ecb263c134f7b213738cbf8a4799e1e0",
+      "change_vs_prior": "unchanged"
+    }
+  ]
+}

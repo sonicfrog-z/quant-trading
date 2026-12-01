@@ -1,0 +1,22 @@
+run,backtest_id,id_status,status,slippage_bps,reported_ending_nav,reported_orders,evidence_note
+CORE43-4,,missing,runtime_error,,,,Reported; ID unavailable
+CORE43-5,,missing,runtime_error,,,,Reported; ID unavailable
+CORE43-6,,missing,runtime_error,,,,Reported; ID unavailable
+CORE43-7,,missing,fail,,,,Reported; ID unavailable
+CORE43-7C,,missing,fail,,,,Reported; ID unavailable
+CORE43-8AB,edd3906b,prefix,reported_pass,,,,16/16 logged; prefix only
+CORE43-8C,5fc0103c,prefix,reported_pass,,,,8/8 logged; prefix only
+REG-1,374aa12ef4a9d3470f1cbbde2dc72947,full,historical_reference,2,267091.24,52,
+REG-50BPS,b927920a8afd64331d8643245e42431a,full,historical_reference,50,239620.47,52,
+R-D4R-NORMAL,376ebaea,prefix,reported_identity,2,,,52-order identity claimed; full ID and independent order book unavailable
+R-D4R-STRESS,8ce1178677a648d8c691097f6f4b16da,full,reported_identity,50,,,52-order identity claimed; independent order book unavailable
+N1,29f6e4264df1950b014d0f4ae60a8044,full,reported_export_pre_fix,2,272841.45,55,"NAV window 230306-240808; reported identity within export campaign, not prior regression"
+N2,1e9181f27de78f7515915562fb0f9298,full,reported_export_pre_fix,2,272841.45,55,"NAV window 240801-251202; reported identity within export campaign, not prior regression"
+N3,8b528b91e48c484375e0179298aaf754,full,reported_export_pre_fix,2,272841.45,55,"NAV window 251201-260629; reported identity within export campaign, not prior regression"
+N3b,9a507f77d786f731133ba374a98cec5f,full,reported_export_pre_fix,2,272841.45,55,"NAV window 260701-260902; reported identity within export campaign, not prior regression"
+W4,cbb95148dae1f2edbf297d3647db8d42,full,reported_export,2,272841.45,55,"NAV window 260615-260901; reported identity within export campaign, not prior regression"
+W4b,ae7a7262f5ee00270a3d684fd4307990,full,reported_export,2,272841.45,55,"NAV window 260801-260902; reported identity within export campaign, not prior regression"
+S1,1507b09183fb12fe3806826adc55fc6a,full,reported_export,50,244785.84,71,"NAV window 230306-240131; reported identity within export campaign, not prior regression"
+S2,f5b62aa1e304efb754b95f3f15eb155c,full,reported_export,50,244785.84,71,"NAV window 240201-241129; reported identity within export campaign, not prior regression"
+S3,91448df262d9c5625be0e5b6f73980e6,full,reported_export,50,244785.84,71,"NAV window 241202-250930; reported identity within export campaign, not prior regression"
+S4,927e28ee648ff498d57906e97ee654fe,full,reported_export,50,244785.84,71,"NAV window 251001-260902; reported identity within export campaign, not prior regression"

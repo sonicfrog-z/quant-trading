@@ -1,0 +1,37 @@
+CORE 43 43 nonlegacy 40 40
+A-LOST PASS {'rec': 1, 'owned': True, 'state': 'SELLING', 'retained': True}
+A-COMPLETE PASS {'state': 'INCOMPLETE', 'released': True, 'open': 1, 'filled': 0, 'audited': True}
+A-FOREIGN PASS {'cancels': 0}
+A-FF PASS {'fresh': False}
+A-UNKNOWNBUY PASS {'submitted': 0, 'calls': 0, 'buy_refs': 1, 'state': 'BLOCKED', 'released': True}
+A-BUDGET PASS {'replacements': 1, 'calls': 1, 'sub': 0}
+A-EVENT PASS {'during': 0, 'after': 1, 'state': 'COMPLETE', 'released': True, 'done': 1}
+B1-FULLPATH PASS {'state': 'COMPLETE', 'calls': 1, 'done': 1}
+B2-ROUNDCHARGE PASS {'replacements': 1, 'calls': 2, 'pending': False, 'orders': 2}
+B3-BUDGETEXH PASS {'state': 'MANUAL', 'released': True, 'calls': 0}
+B4-HORIZON PASS {'state': 'MANUAL', 'released': True, 'calls': 0}
+B5-BLOCKEDRESOLVE PASS {'state1': 'BLOCKED', 'state2': 'SELLING', 'calls': 0}
+B6-RETAINIDEM PASS {'n': 1}
+B7-RELEASE PASS {'n': 0}
+B8-SUPERSEDE PASS {'state': 'SUPERSEDED', 'retained': True, 'q': 0, 'released': True}
+B9-BIDS PASS {'uniq': 3, 'fmt': 3}
+B10-STAGEA PASS {'calls': 1, 'stage': 'B', 'sub': 1}
+C1-HALT PASS {'calls': 0, 'state': 'BLOCKED'}
+C2-CUTOFF PASS {'calls': 0, 'state': 'INCOMPLETE', 'reason': 'post_cutoff'}
+C3-NEXTDAY PASS {'calls': 0, 'state': 'INCOMPLETE', 'reason': 'post_cutoff'}
+C4-PXSTALE PASS {'calls': 0}
+C5-EXCHCLOSED PASS {'calls': 0}
+C6-FOREIGNOO PASS {'calls': 0}
+C7-OWNREG PASS {'calls': 1}
+C8-FUNDING PASS {'calls': 0, 'reason': 'insufficient_funding', 'state': 'SELLING'}
+C9-DEFER PASS {'during': 0, 'defer': True, 'defers': 1, 'q': 1}
+C10-STALEQ PASS {'q': 0, 'calls': 0, 'done': 0}
+C11-RETAINEDEV PASS {'ev': True, 'calls': 0, 'done': 0}
+EXTRA outstanding_recovery FAIL {'calls': [('market', 'QQQ', -460)], 'old_open': 1, 'state': 'SELLING', 'old_refs': 2}
+EXTRA rejected_replaced FAIL (False, 'rejected_leg QQQ (orders)')
+EXTRA placeholder FAIL ['QQQ:sells:unknown_outcome']
+EXTRA blocked_retained FAIL {'state': 'BLOCKED', 'active': False, 'recovery_delta': 0, 'retained': 1}
+EXTRA old_event FAIL {'adv_queue': [('B000036', 'b')], 'active_bid': 'B000036', 'old_bid': 'B000037'}
+EXTRA stale_recovery FAIL {'old_recovered': 1, 'old_state': 'COMPLETE', 'new_state': 'COMPLETE'}
+EXTRA invalid_price FAIL True
+EXTRA morning_window FAIL True
