@@ -1,0 +1,66 @@
+stage,run,backtest_id,id_status,status,reported_or_reproduced_checks,reported_ending_nav,reported_orders,slippage_bps,provenance,evidence_note
+2C-0,TESTS10,9c561e4496d37d8cd7db0e46f1d92e25,full,failed,71/72,,,,Mia report / conversation; local tests separately documented,
+2C-0,TESTS10b,45da69123f5bfe4a32ddebb7fe667342,full,failed,71/72,,,,Mia report / conversation; local tests separately documented,
+2C-0R,TESTS10c,740431ca5d8b27e223bf4e6ca87b5963,full,reported_pass,72/72,,,,Mia report / conversation; local tests separately documented,
+2C-0,TESTS,7eac18a05486cb3c3af12c9ec834f1f5,full,failed,62/63,,,,Mia report / conversation; local tests separately documented,
+2C,R16b,cbb4c7401fc8b4d0126d9703b4e62ca5,full,reported_pass,,,,,Mia report / conversation; local tests separately documented,
+2C,R17d,683cfd899c256ef9b897c0ec79244d92,full,superseded,,,1,,Mia report / conversation; local tests separately documented,px_unverified
+2C,R18,c49c35f5453bf0c67d65355c334c5230,full,superseded,,,,,Mia report / conversation; local tests separately documented,
+2C,R19,90aa090961be0070a5dd093544f25759,full,diagnostic,,,,,Mia report / conversation; local tests separately documented,
+2C,R20,56f00413ffbac55ea6a6c8a35f06e736,full,superseded,,,,,Mia report / conversation; local tests separately documented,
+2C,R21,d17b63aae8b98dc4763a75ec364164fd,full,not_accepted,,273886.03,81,2,Mia report / conversation; local tests separately documented,Superseded 81-order integration result
+2C,R22,7e4e8e8bd316485077c7236d51717540,full,runtime_error,,,,,Mia report / conversation; local tests separately documented,FakeHours signature
+2C,R22b,63fa715b76195cc7d4559e7d701fb873,full,reported_pass,144+8,,,,Mia report / conversation; local tests separately documented,
+2C,R23,b0b32e4fcf32f1fd14074f1004a2a8cc,full,not_accepted,,273886.03,81,2,Mia report / conversation; local tests separately documented,
+2C-R,SUITES2,903ba8910aa77c0a47400125b3626022,full,runtime_error,,,,,Mia report / conversation; local tests separately documented,unpack error
+2C-R,SUITES3,f0a19f9064fa191475980bf6fd0e566b,full,runtime_error,,,,,Mia report / conversation; local tests separately documented,KeyError XLE
+2C-R,SUITES4,533fbb85606a4166a0dd294fc55daacd,full,failed,,,,,Mia report / conversation; local tests separately documented,
+2C-R,SUITES5,99b69a50f31e29fa7e30b77fac0566b5,full,failed,,,,,Mia report / conversation; local tests separately documented,
+2C-R,SUITES6,3000ea5e7890cf056320a6aeaf5e72f3,full,deliberate_diagnostic_failure,,,,,Mia report / conversation; local tests separately documented,
+2C-R,SUITES7,d75452854197040e9be042e1c62c73ed,full,failed,,,,,Mia report / conversation; local tests separately documented,boundary 7/8
+2C-R,SUITES8,3a9950710b4ab894deeee4c9cecb8beb,full,reported_pass,214/214,,,,Mia report / conversation; local tests separately documented,
+2C-R,S10,50a9daa2c338123af0fa1cdb5ec8581e,full,reported_short_probe,,120218.26,3,2,Mia report / conversation; local tests separately documented,
+R2,SUITES9,d7b5ddc327698d6e8828657b2adcc525,full,superseded,,,,,Mia report / conversation; local tests separately documented,
+R2,SUITES9b,e37ecdd19b2169bc2e1503149f165d32,full,superseded,,,,,Mia report / conversation; local tests separately documented,
+R2,SUITES9c,59748a029dcae4278a6d05377685baed,full,superseded,,,,,Mia report / conversation; local tests separately documented,
+R2,SUITES9d,57a295437945c6862489fb73c28ce76e,full,superseded,,,,,Mia report / conversation; local tests separately documented,
+R2,SUITES9e,8d4dba2d817303ae1af92328acff1ed4,full,failed,,,,,Mia report / conversation; local tests separately documented,
+R2,SUITES9f,df7d0b311bee9fd9586f1e0618bc1689,full,reported_pass,228/228,,,,Mia report / conversation; local tests separately documented,
+R2,R2-PROBE,f7b5c64d8e4393d75371f9c7e02024a9,full,reported_short_probe,,120218.26,3,2,Mia report / conversation; local tests separately documented,
+R2b,SUITES10,809e6ddbc93a498fd7e5133f21a00da2,full,runtime_error,,,,,Mia report / conversation; local tests separately documented,
+R2b,SUITES10b,90d2b1ec47bc9c7449e5b723fbd07f4d,full,runtime_error,,,,,Mia report / conversation; local tests separately documented,
+R2b,SUITES10c,cc9ca91946fc1cfe1d1ba343721c4cee,full,runtime_error,,,,,Mia report / conversation; local tests separately documented,
+R2b,SUITES10d,74ad448cd6d3eaba504d4cef5fe06179,full,runtime_error,,,,,Mia report / conversation; local tests separately documented,
+R2b,SUITES10e,03eb60faec0a6fa8e89cb7367de6a183,full,failed,,,,,Mia report / conversation; local tests separately documented,
+R2b,SUITES10f,4c0e2682857d142f96134e65ea93e114,full,reported_pass,240/240,,,,Mia report / conversation; local tests separately documented,
+R2b,CASH-PROBE,ac0078e252922fb39e1b426440dd67fd,full,reported_short_probe,,120566.13,3,2,Mia report / conversation; local tests separately documented,Cash settlement delayed TQQQ to next morning; not canonical
+R2b,MARGINCTRL,9c087799a63c5a982ce96cf16ca98b29,full,reported_short_probe,,120218.26,3,2,Mia report / conversation; local tests separately documented,legacy implicit margin isolation
+R2c,SUITES11,09b9e14cadda6177bfba1901d984ca0b,full,runtime_error,,,,,Mia report / conversation; local tests separately documented,
+R2c,SUITES11b-1,49e7dbf866297326bf2e1d185aaac75f,full,runtime_error,,,,,Mia report / conversation; local tests separately documented,
+R2c,SUITES11b-2,8a43bfdf6d5ae88f9072a9809c191cee,full,failed,,,,,Mia report / conversation; local tests separately documented,
+R2c,SUITES11c,ceb164a6163db924d490edcc876399b4,full,failed,,,,,Mia report / conversation; local tests separately documented,
+R2c,SUITES11d,15e6f6f8b4a957dcc8d3a182ed9d6e95,full,reported_pass,268/268,,,,Mia report / conversation; local tests separately documented,
+R2c,R2C-PROBE-MARGIN,45e2381e5e39032658ad38f293a87a36,full,reported_short_probe,,120218.26,3,2,Mia report / conversation; local tests separately documented,explicit DEFAULT/MARGIN
+R2d,R2D-SUITES1,28c2f5d8b2bcf046f0a136ac8c351e57,full,runtime_error,,,,,Mia report / conversation; local tests separately documented,KeyError XLE
+R2d,R2D-SUITES2,0b1a7b5a5970316aead03b2978343dc8,full,failed,279/282,,,,Mia report / conversation; local tests separately documented,
+R2d,R2D-SUITES3,2f88a19732b1d69329ee09a2c10f89d0,full,failed,280/282,,,,Mia report / conversation; local tests separately documented,
+R2d,R2D-SUITES4,5f2774b04a874fae3dbbd31954ed3d0a,full,reported_pass,282/282,,,,Mia report / conversation; local tests separately documented,
+R2d,R2D-PROBE-CONF,3fcba6595825ae85f6dcac34c9aaa572,full,reported_short_probe,,120218.26,3,2,Mia report / conversation; local tests separately documented,
+R2d-R,R2D-SUITES5,366e0ff8be835b0a3afefc32c212d2d9,full,reported_pass,280/280,,,,Mia report / conversation; local tests separately documented,
+R2d-R,R2D-PROBE-CONF,30db117441f2bdbc84fe36beaab985d3,full,reported_short_probe,,120218.26,3,2,Mia report / conversation; local tests separately documented,
+R2E,R2D-SUITES7,,missing,reported_partial_pass,,,,,Mia report / conversation; local tests separately documented,A1/B1 green; full ID unavailable
+R2E,SUITES8-B2DIAG,2ddc08a2,prefix,diagnostic,,,,,Mia report / conversation; local tests separately documented,
+R2E,SUITES9-B2DIAG2,b35a2282,prefix,diagnostic,,,,,Mia report / conversation; local tests separately documented,
+R2E,SUITES10-B2DIAG3,22e9934a,prefix,diagnostic,,,,,Mia report / conversation; local tests separately documented,
+R2E,SUITES11-B2DIAG4,6cf05e9b4222d489d3f73c4ee9ffe584,full,superseded,,,,,Mia report / conversation; local tests separately documented,Rejected oversize edit; stale version run
+R2E,SUITES12-B2DIAG5,ae764544e5a9927d12a998ad58f7b144,full,diagnostic_failure,,,,,Mia report / conversation; local tests separately documented,
+R2E,SUITES13-B2FIX,2d3686194247e0ab474486cbe78287c3,full,superseded,,,,,Mia report / conversation; local tests separately documented,74 R2 green; misleading TEST_FAIL logging
+R2E,SUITES14-GREEN,891f5f74928a54d10030e0d441f8edfc,full,reported_pass,290/290,,,,Mia report / conversation; local tests separately documented,
+R2E,R2D-PROBE-R2F,c9e2816aa56d74b3c93ec34887a4e2e5,full,accepted_reported_short_probe,,120218.26,3,2,Mia report / conversation; local tests separately documented,LEAN Sharpe 1.993; standardized daily Sharpe NA
+2C-FINAL,R2E-RENAME-SUITES15,4923b4bc190e1fcbf654ccca44ea00fc,full,failed,,100000,0,,Mia report / conversation; local tests separately documented,R9-12b test ticket capture
+2C-FINAL,R2E-RENAME-SUITES16,d89fefae46c97cf5c7bbcf7c6fe70665,full,accepted_test_halt,296/296,100000,0,,Mia report / conversation; local tests separately documented,Full total independently reproduced locally; QC report gives core/R9/R2 counters
+reference,D4-REG-1,374aa12ef4a9d3470f1cbbde2dc72947,full,historical_reference,,267091.24,52,2,Mia report / conversation; local tests separately documented,
+reference,D4-REG-50,b927920a8afd64331d8643245e42431a,full,historical_reference,,239620.47,52,50,Mia report / conversation; local tests separately documented,
+reference,D4R-NORMAL,ae7a7262f5ee00270a3d684fd4307990,full,historical_reference,,272841.45,55,2,Mia report / conversation; local tests separately documented,
+reference,D4R-STRESS,927e28ee648ff498d57906e97ee654fe,full,historical_reference,,244785.84,71,50,Mia report / conversation; local tests separately documented,
+earlier_2A_2B_2C,see_report_excerpt,9f1c16a047bd6770f8736f2cb58094f6,full,reported_context_unclassified,,,,,Pasted markdown(20261202-030554).md,"Run R-2A-CORE-TESTS (9f1c16a047bd6770f8736f2cb58094f6), params mode=sl_tests variant=p1c, existing frozen test path, zero file changes. Result: `CAT300_TEST_SUMMARY total=43 failed=0 NONE` (logged 2023-03-06, repeated at on_end 2026-09-03 by the frozen runner's design). Runtime: 0 orders, $100,000 flat equity — test-only run; FlatEquity advisory is the standard no-order note for a deliberate test halt (R-T4/R-T6 precedent)."

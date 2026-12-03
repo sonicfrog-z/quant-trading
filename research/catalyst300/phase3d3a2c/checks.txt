@@ -1,0 +1,35 @@
+CORE 43 43
+2C0_SUMMARY total=144 pass=144 fail=0
+SUITE 144 144 []
+2C0_BOUNDARY total=8 pass=8 fail=0
+BOUNDARY 8 8 []
+R9 27 27 []
+R2 74 74 []
+EXTRA previous_session_authority_expiry_at_0945 PASS 0 expected 0
+EXTRA fresh_authority_recovery PASS 1 expected 1
+EXTRA missing_data_no_old_monthly_recovery PASS 0 expected 0
+EXTRA expired_breaker_final_recon PASS 0 expected 0
+revision trace False orders 2 budget 1 [(400, -361, False), (39, -20, True)]
+EXTRA revision_completion PASS True expected True
+revision trace True orders 1 budget 2 [(400, -361, False)]
+EXTRA unexplained_mutation_no_complete PASS False expected False
+EXTRA unexplained_mutation_no_new_order PASS 1 expected 1
+EXTRA nan cash no submission PASS 0 expected 0
+EXTRA inf cash no submission PASS 0 expected 0
+EXTRA nonfinite_sell_gate PASS False expected False
+EXTRA nan_holdings_no_order PASS 0 expected 0
+EXTRA nonleg_nan_not_complete PASS False expected False
+EXTRA new_incompatible_hold_no_old_recovery PASS 0 expected 0
+EXTRA empty_reason_adjustment_rejected PASS False expected False
+real evaluate_action (False, 0.010000000000000009, 'hold drift=0.010')
+EXTRA real_hold_different_old_target PASS 0 expected 0
+EXTRA unexplained_nonleg_holding_blocks_completion PASS False expected False
+EXTRA unsupported_adjustment_no_false_complete PASS False expected False
+TRACE desired-nonleg mutation [('XLE', 400, -361)] 1
+EXTRA desired_nonleg_mutation_blocks_new_order PASS 1 expected 1
+EXTRA desired_nonleg_mutation_blocks_complete PASS False expected False
+TRACE before declaration SELLING None
+EXTRA unverified_reason_only_adjustment_rejected PASS False expected False
+TRACE declared non-target position SELLING {'XLE': 39, 'QQQ': 50}
+EXTRA declared_non_target_nonzero_blocks_complete PASS False expected False
+EXTRA adjustment_without_observed_change_rejected PASS False expected False

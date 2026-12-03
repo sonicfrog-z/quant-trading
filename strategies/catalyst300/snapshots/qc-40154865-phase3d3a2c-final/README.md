@@ -1,0 +1,7 @@
+# Catalyst 300 — Phase 3D-3A-2C final accepted snapshot
+
+Immutable archival export of DEV project 40154865. Frozen project 39591404 was not to be touched. The final acceptance status is `PHASE_3D3A2C_ACCEPTED_AND_CLOSED`, not deployment approval. The 14 QC files are verbatim bytes from `project(20261203-200055).zip`. `MANIFEST.json` and `SHA256SUMS.txt` identify the archive and all individual files. Do not edit this snapshot to develop Phase 2D.
+
+`main.py` is the QC entry point. DataLayer, SignalEngine, and the single RebalanceController are composed there; predicates are shared safety functions, not another controller. Core is the frozen investment FSM. The test modules use permanent responsibility-based file names. `mia.ipynb` contains a stale draft and is kept only for archival fidelity; it is not a semantics source. `research.ipynb` is retained. The old `catalyst300_r2_tests.py` filename is retired; the renamed integration module is byte-identical to the predecessor. The internal test function and historical log tags still use R2 for compatibility.
+
+Reproduction and evidence: see `research/catalyst300/phase3d3a2c/`. Verify the snapshot with `sha256sum -c SHA256SUMS.txt` from this directory. Use only the 14 listed QC files if restoring a QC project; do not import the three archive metadata files into QC. This is an archival checkpoint, not a change to the active strategy catalog or a release for live trading.
