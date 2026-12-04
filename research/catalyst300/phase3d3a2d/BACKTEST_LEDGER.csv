@@ -1,0 +1,36 @@
+stage,backtest_id_or_prefix,id_kind,reported_outcome,evidence
+NORMAL reference,76e985311de23be6385f0075b0f7d3e3,full,historical reference,historical reference
+STRESS reference,5595f1cc599d8402e1b533358a1034f6,full,historical reference,historical reference
+R3 NORMAL,ffa98483dba1d4cf30e841985d3c0e59,full,accepted historical parity,historical reference
+B7 OBS,241bb08119a95e1900f53d6e62980b46,full,failed,conversation report; raw diagnostic payload not acquired
+B7 OBS,7db2afb8f36842da9d4f4a4c7668229a,full,failed,conversation report; raw diagnostic payload not acquired
+B7 OBS,a0e5ceaee8becad5f47c2b012d14a6f8,full,log_limited,conversation report; raw diagnostic payload not acquired
+B7 OBS,0e6e782309e2ab98881341991baaf374,full,failed,conversation report; raw diagnostic payload not acquired
+B7 OBS,73f248f3895f491f7a2c026a371acb86,full,failed,conversation report; raw diagnostic payload not acquired
+B7 OBS,30b588f386f7b66547c7fbde66deee39,full,green,conversation report; raw diagnostic payload not acquired
+B7 EXEC,b38c26b1bfd62beeab25c3a04c92c0a9,full,log_limited,conversation report; raw diagnostic payload not acquired
+B7 EXEC,9d1f4cc51272d363e4d6341e57fba041,full,green,conversation report; raw diagnostic payload not acquired
+B8,b2855aa7,prefix,failed,conversation report; raw diagnostic payload not acquired
+B8,8eee4154,prefix,failed,conversation report; raw diagnostic payload not acquired
+B8,4e083430,prefix,failed,conversation report; raw diagnostic payload not acquired
+B8,d01ae5211c2ea3a5a5481f23eb20f1bd,full,green,conversation report; raw diagnostic payload not acquired
+B8 correction,9d202ce4e,prefix,failed,conversation report; raw diagnostic payload not acquired
+B8 correction,4bc0bcf7a,prefix,failed,conversation report; raw diagnostic payload not acquired
+B8 correction,23ea0663c,prefix,failed,conversation report; raw diagnostic payload not acquired
+B8 correction,c501d68c1,prefix,failed,conversation report; raw diagnostic payload not acquired
+B8 correction,db5cf2bcf,prefix,failed,conversation report; raw diagnostic payload not acquired
+B8 correction,661cc0b96,prefix,failed,conversation report; raw diagnostic payload not acquired
+B8 correction,f4c1c33be9da9ad06231f61a485cec12,full,green,conversation report; raw diagnostic payload not acquired
+B9,5dcaff2235a9d89cedd096a3e8db9e36,full,failed,conversation report; raw diagnostic payload not acquired
+B9,c9b0b5056ba8c26675a52eff4887be24,full,green,conversation report; raw diagnostic payload not acquired
+B10 correction,780ff7a29fd76af9c891271dbe59576e,full,failed,conversation report; raw diagnostic payload not acquired
+B10 correction,e1c52f2f48b9e48f17c3750585f9ba16,full,failed,conversation report; raw diagnostic payload not acquired
+B10 correction,f9b4544ad8c7fcc0bbe77fe3860ebe84,full,green,conversation report; raw diagnostic payload not acquired
+B11,d6c9561cc274e0eeefb891bf135ada06,full,failed,conversation report; raw diagnostic payload not acquired
+B11,83c1c9bafb7b330e95e269020a7a0503,full,failed,conversation report; raw diagnostic payload not acquired
+B11,aaf57ce7f7ec4525442f664c4811fd49,full,green,conversation report; raw diagnostic payload not acquired
+B11 correction,c265e40ec0f92a4ab2bbb8132f401f37,full,failed,conversation report; raw diagnostic payload not acquired
+B11 correction,c3609507cabbfe3f3fcce2dfcb1d20ba,full,failed,conversation report; raw diagnostic payload not acquired
+B11 correction,cbbdf6f2b5246d5238bbcc724b6f7d96,full,green,conversation report; raw diagnostic payload not acquired
+B11 final,a1438b541250b55ebb18edb8750a1626,full,green,conversation report; raw diagnostic payload not acquired
+Final preflight EXEC,55919e465a90e3aea45ac46dbf43d8e7,full,green,conversation report; raw diagnostic payload not acquired

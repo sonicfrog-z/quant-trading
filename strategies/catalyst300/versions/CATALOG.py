@@ -35,4 +35,11 @@ Version list (newest last):
   Independent clean restore explicitly waived by owner; NOT performed.
   This is source freeze, not independently reproducible trading validation.
   No release Git tag created. Real ETF v1.0.0 is unchanged.
+
+Research checkpoint (not a semantic-version release):
+- PHASE_3D3A2D_R4_PREFLIGHT_ACCEPTED (2026-12-04), DEV 40154865.
+  Snapshot: snapshots/qc-40154865-phase3d3a2d-r4-preflight/.
+  19 QC files; observer 331 + execution 296 checks (mixed local and
+  Mia-reported evidence). Normal, Stress, cloud persistence pending.
+  See research/catalyst300/phase3d3a2d/. Frozen versions unchanged.
 """

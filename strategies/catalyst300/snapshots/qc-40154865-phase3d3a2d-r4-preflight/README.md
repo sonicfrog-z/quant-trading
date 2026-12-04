@@ -1,0 +1,5 @@
+# Catalyst 300 — R4 preflight frozen candidate
+
+Status: `PHASE_3D3A2D_R4_PREFLIGHT_ACCEPTED`. This is a DEV archival checkpoint, not final 2D acceptance, a semantic-version release, or live deployment authorization. Project 40154865; frozen project 39591404 is untouched. All 19 QC files (17 Python modules, two notebooks) are verbatim from `project(20261204-195923).zip`. Verify with `sha256sum -c SHA256SUMS.txt`. Restore only the 19 manifest-listed files under their original names, in an authorized DEV/scratch project, not the three archive metadata files. `main.py` is the entry point. `mia.ipynb` is a stale historical draft, not an authority on production behavior. `research.ipynb` is retained for fidelity.
+
+Local ZIP SHA-256: `5b1ddee8f2a2d4dd601c0d9fe7375abefef3d10563f3d5244ac2a6f853a4abc1`. Cloud-side per-file hashes were unavailable; size/readback and reported no-edit history do not establish byte equality with the as-run cloud source. Normal and Stress and cloud evidence persistence remain pending. See [research archive](../../../../research/catalyst300/phase3d3a2d/README.md). Do not modify this snapshot in place.

@@ -63,3 +63,7 @@ F1 将 2023-08 止损至当年 11 月的再入场差异列为短窗偏离的主�
 | Triad 135 | 已开展信号与依赖研究，属于 Calculated Risk 250 的组成部分。 | 对应冻结实现、QC ID、项目级绩效。 |
 | Calculated Risk 250 | 研究记录描述为 70% Catalyst300 + 30% Triad135。 | 组合层再平衡、费用和共同日度净值；组件成绩不能按权重直接平均成组合 CAGR 或 MDD。 |
 | 其他公开候选 | R1 收录 FinLab、In & Out、均值回归、DMS 等，保留原文链接和作者窗口。 | 复现优先级需用同窗含息 QQQ、费后日度结果更新。DMS Catalyst、Catalyst300、Calculated Risk 150 与 250 各自建档。 |
+
+## Catalyst300 — R4 Preflight checkpoint（2026-12-04）
+
+`PHASE_3D3A2D_R4_PREFLIGHT_ACCEPTED`：DEV 40154865 源码冻结，本地实现验收完成；331 项 Observer 断言与 Mia 报告的 296 项 Execution Regression 均通过。云端源码内容哈希未取得。Normal、Stress、Cloud Persistence 均待验收，非正式策略发布或实盘批准。见 [R4 研究记录](research/catalyst300/phase3d3a2d/README.md) 和 [冻结候选快照](strategies/catalyst300/snapshots/qc-40154865-phase3d3a2d-r4-preflight/README.md)。历史版本不变。

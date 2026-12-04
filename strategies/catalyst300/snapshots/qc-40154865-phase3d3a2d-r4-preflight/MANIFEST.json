@@ -1,0 +1,143 @@
+{
+  "checkpoint": "PHASE_3D3A2D_R4_PREFLIGHT_ACCEPTED",
+  "qc_project_id": 40154865,
+  "frozen_project_id_untouched": 39591404,
+  "source_zip": "project(20261204-195923).zip",
+  "source_zip_sha256": "5b1ddee8f2a2d4dd601c0d9fe7375abefef3d10563f3d5244ac2a6f853a4abc1",
+  "source_identity": "local ZIP verified; QC cloud hashes unavailable",
+  "status": {
+    "implementation": "locally accepted",
+    "normal": "pending",
+    "stress": "pending",
+    "cloud_persistence": "pending",
+    "deployment": "not authorized"
+  },
+  "files": [
+    {
+      "name": "catalyst300_core.py",
+      "bytes": 10329,
+      "sha256": "f3dec66a77b819058d3241cbc85952220cd7498fbb68bb6e18f692de981a5375",
+      "git_blob_sha1": "8e9a4caa752b4e648817db0031f700a0bd674b15"
+    },
+    {
+      "name": "catalyst300_data.py",
+      "bytes": 28981,
+      "sha256": "4f242c6fe3bc5a81b403348ca3aaf71c43ded11d9a86dea28b6971a74446cdb1",
+      "git_blob_sha1": "c95566b3b321488b7568a3b62d705a998a97a8c8"
+    },
+    {
+      "name": "catalyst300_exec_predicates.py",
+      "bytes": 24214,
+      "sha256": "59f8d403a3a46521d225e853ed851794da40c2c53d54e977425db65f51ac1458",
+      "git_blob_sha1": "cdb6e050786286d6d2a7d0a0fd655c37599e0ffc"
+    },
+    {
+      "name": "catalyst300_exec_tests.py",
+      "bytes": 30322,
+      "sha256": "b683c9e969f3bb0d7db42a6844483a111957d32f6292f50f54e9001ae60a125e",
+      "git_blob_sha1": "5e552ac751eddc1e7f67a98425793985cec1f220"
+    },
+    {
+      "name": "catalyst300_execution.py",
+      "bytes": 30368,
+      "sha256": "c3ff743b7a7bb0f6c9b1cf1cacf67242410c6f09df89a0e41960c2bbb9ab2cc7",
+      "git_blob_sha1": "2cd603d86cbba1beccfcf6ea406bd898ad98fa5e"
+    },
+    {
+      "name": "catalyst300_integration_tests.py",
+      "bytes": 30392,
+      "sha256": "2a7dc703cf6f98b9cdec35ab0de6e89a4c80dbd5ddb5a431d723695bb5a1a5dc",
+      "git_blob_sha1": "2fda258a459f563a864e1817d3a2e926a5652e3d"
+    },
+    {
+      "name": "catalyst300_models.py",
+      "bytes": 930,
+      "sha256": "8e455f786c364539f5e3fbe3d9d9e6c8ac16327ed034849bb4392678c06bf0d4",
+      "git_blob_sha1": "ec255e3ab55d86185be6095573aaa2a5a680e5dd"
+    },
+    {
+      "name": "catalyst300_navlog.py",
+      "bytes": 8257,
+      "sha256": "73b7a4ad94436f62182325553b748fb0758280eaa8017127c4b46acba13b885e",
+      "git_blob_sha1": "7a1a84b792b6729f25d2d841a033c263fdcdda9a"
+    },
+    {
+      "name": "catalyst300_observer.py",
+      "bytes": 30350,
+      "sha256": "7888d1b06c27a260f48eebcb47c47ef25d6953bbfd43e50ae930710e884fa40b",
+      "git_blob_sha1": "5a698a28849523d66d71229f2136126e3d089c8f"
+    },
+    {
+      "name": "catalyst300_observer_att_tests.py",
+      "bytes": 13230,
+      "sha256": "94b02c96b5460a435c4143d7e67a6a91dc2898f092806e9a64b501d764fcdc22",
+      "git_blob_sha1": "b84ba17b0bc78c0c09a4c16d57dd973b24715f0a"
+    },
+    {
+      "name": "catalyst300_observer_c4_tests.py",
+      "bytes": 28165,
+      "sha256": "b1d38b62d82a2e20f1e79d1795091280a7060ebc6b046743a3918a8100153452",
+      "git_blob_sha1": "0142797d930c3d152b0e7a43095c5c78805a1cdb"
+    },
+    {
+      "name": "catalyst300_observer_c5b_tests.py",
+      "bytes": 26001,
+      "sha256": "c4d9dcd12607c078237c089eb6fabe0c2bf9c82d669a6e40b9a84603087c5fa9",
+      "git_blob_sha1": "8156244dc0084e3da2672c7340444f49729eb347"
+    },
+    {
+      "name": "catalyst300_observer_tests.py",
+      "bytes": 30393,
+      "sha256": "4a4ed7eb5e8c240c4bb8438869c05b141e1c19f843ec4bcc890ff7941a20af29",
+      "git_blob_sha1": "d18d96ea8c87b5eaedf32ba2cbb97919dc46a9dc"
+    },
+    {
+      "name": "catalyst300_perf.py",
+      "bytes": 7499,
+      "sha256": "bc82c7d6d1fd2055b8908379013f63a1f5f578148fb8cb7c09a54a9c03a17394",
+      "git_blob_sha1": "043260522e32b0f57b065ec754997d5791560ad9"
+    },
+    {
+      "name": "catalyst300_signals.py",
+      "bytes": 27627,
+      "sha256": "58d49cdc90a8debf1a62626a670690128430c4cebe10f601c88ed20eb6bbf943",
+      "git_blob_sha1": "51353054cf3cad7a39a0549a60f2e6fc3da1b55d"
+    },
+    {
+      "name": "catalyst300_tests.py",
+      "bytes": 28810,
+      "sha256": "97e00b8e86586d04c6ad7b7c18473b4b61f6a8aa555f98c72537981a27a1eab7",
+      "git_blob_sha1": "6bdc8b49010bbc9b73c0128b4fdf32ea05ffd414"
+    },
+    {
+      "name": "main.py",
+      "bytes": 30142,
+      "sha256": "e4d2e440265fecb012d8ea95b5d06e7cb9832ab4ea023f90e6ab4cffddefeb07",
+      "git_blob_sha1": "042369e73fb160bee04f5f97785a746f4277f85d"
+    },
+    {
+      "name": "mia.ipynb",
+      "bytes": 32339,
+      "sha256": "ddb3ee97bcfa31af23b542c628bdbd57ad19ba1cd5f512e61257a3d147840fb7",
+      "git_blob_sha1": "88a99d6cc2ccfd67dbf54ede0f333f6ed2e08129"
+    },
+    {
+      "name": "research.ipynb",
+      "bytes": 1029,
+      "sha256": "af27200522531d426185f4daa25d23610c164134e3ab7fdf38919616d0d5b344",
+      "git_blob_sha1": "39dfbd56ecb263c134f7b213738cbf8a4799e1e0"
+    }
+  ],
+  "tests": {
+    "observer": {
+      "count": 331,
+      "run_id": "a1438b541250b55ebb18edb8750a1626",
+      "evidence": "prior independent mocked-LEAN assertions and Mia diagnostic report"
+    },
+    "execution": {
+      "count": 296,
+      "run_id": "55919e465a90e3aea45ac46dbf43d8e7",
+      "evidence": "Mia report; raw diagnostic JSON not independently acquired"
+    }
+  }
+}
